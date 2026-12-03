@@ -17,6 +17,31 @@ import { prisma } from "./db";
 // 30 days / 3.5-day epochs ~= 8.57 -> require ~9 epochs of history for a meaningful uptime read.
 const UPTIME_WINDOW_EPOCHS = 9;
 const ACTIVE_LABEL = "Active in the last ~30 days";
+const VOTEPOWER_LABEL = "Counts toward consensus (non-zero signing weight)";
+
+/**
+ * Roughly how much vote power a signing weight of 1 takes on this network right now, as a phrase
+ * like "about 210,000 FLR", or null when the registry holds no registration weights for it.
+ *
+ * Signing weight is floor(regWeight * 65535 / total), so a weight of 1 needs regWeight >= total/65535.
+ * Registration weight is (capped wNat + stake)^0.75 (FIP.16, in wei), so the vote power behind that
+ * is (total/65535)^(4/3). Computed rather than written down because it rises as the network grows.
+ * The stored weights are the latest registration, not a past epoch's policy, hence "about".
+ */
+async function minVotePowerPhrase(network: string): Promise<string | null> {
+  const rows = await prisma.providerOnchain.findMany({
+    where: { network, NOT: { registrationWeight: null } },
+    select: { registrationWeight: true },
+  });
+  const total = rows.reduce((acc, r) => acc + Number(r.registrationWeight), 0);
+  if (!(total > 0)) return null;
+  const tokens = Math.pow(total / 65535, 4 / 3) / 1e18;
+  if (!Number.isFinite(tokens) || tokens <= 0) return null;
+  const mag = Math.pow(10, Math.max(0, Math.floor(Math.log10(tokens)) - 1));
+  const rounded = Math.round(tokens / mag) * mag;
+  const symbol = network === "songbird" ? "SGB" : network === "flare" ? "FLR" : "";
+  return `about ${rounded.toLocaleString("en-US")}${symbol ? " " + symbol : ""}`;
+}
 
 // A qualified entity is revoked after this many consecutive epochs of not submitting (60 days
 // at ~3.5-day epochs).
@@ -130,7 +155,7 @@ export async function qualifyProvider(opts: {
       qualified: false,
       checks: [
         unknown("active", ACTIVE_LABEL, "Not matched to an on-chain FTSO entity."),
-        unknown("votepower", "Sufficient vote power", "Not matched to an on-chain FTSO entity."),
+        unknown("votepower", VOTEPOWER_LABEL, "Not matched to an on-chain FTSO entity."),
       ],
     };
   }
@@ -196,7 +221,7 @@ export async function qualifyProvider(opts: {
     if (latest == null || sw == null) {
       votepower = fail(
         "votepower",
-        "Sufficient vote power",
+        VOTEPOWER_LABEL,
         `Not present in the signing policy for any of the last ${uptimeEpochIds.length} epochs.`
       );
     } else {
@@ -220,13 +245,18 @@ export async function qualifyProvider(opts: {
         total > 0n
           ? `Signing weight ${sw} of ${total} (${sharePct}% of network vote power).`
           : `Signing weight ${sw}.`;
+      // Name the bar in tokens, so "enough" is a number a provider can check, not our judgement.
+      const minPhrase = await minVotePowerPhrase(network);
+      const need = minPhrase
+        ? `A weight of 1 is enough: ${minPhrase} of vote power at the current network size.`
+        : `A weight of 1 is enough.`;
       votepower =
         sw > 0n
-          ? pass("votepower", "Sufficient vote power", detail)
+          ? pass("votepower", VOTEPOWER_LABEL, `${detail} Met: ${need.charAt(0).toLowerCase()}${need.slice(1)}`)
           : fail(
               "votepower",
-              "Sufficient vote power",
-              `Signing weight rounds to 0: vote power too low to count toward consensus this epoch.`
+              VOTEPOWER_LABEL,
+              `Signing weight rounds to 0, so its submissions do not count toward consensus or earn rewards. ${need}`
             );
     }
 
