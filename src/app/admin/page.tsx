@@ -1682,6 +1682,28 @@ function ImportsTab({ onChanged }: { onChanged: () => void }) {
                     <p className="mt-1 break-all font-mono text-[11px] text-faint">
                       {c.address}
                     </p>
+                    <p className="mt-1 text-[11px] text-faint">
+                      First seen in the Bifrost catalog{" "}
+                      {new Date(c.firstSeenAt).toLocaleDateString("en-CA", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}{" "}
+                      (our daily scan, so within a day of the change)
+                      {bifrostHistoryUrl(c.logoURI) && (
+                        <>
+                          {" · "}
+                          <a
+                            href={bifrostHistoryUrl(c.logoURI)!}
+                            target="_blank"
+                            rel="noreferrer nofollow"
+                            className="text-beacon hover:underline"
+                          >
+                            entry history
+                          </a>
+                        </>
+                      )}
+                    </p>
                     {c.url && (
                       <a
                         href={c.url}
@@ -3066,4 +3088,14 @@ function TelegramTab() {
       </div>
     </div>
   );
+}
+
+/**
+ * The GitHub history of a Bifrost catalog entry, for the exact date it was added or changed. The
+ * entry's folder is keyed on the identity address, which the candidate does not store, but its logo
+ * lives in that folder, so the logo URL names it.
+ */
+function bifrostHistoryUrl(logoURI: string | null | undefined): string | null {
+  const m = logoURI?.match(/bifrostwallet\/assets@[^/]+\/(data\/providers\/eip155-\d+\/0x[0-9a-fA-F]{40})\//);
+  return m ? `https://github.com/bifrostwallet/assets/commits/main/${m[1]}` : null;
 }

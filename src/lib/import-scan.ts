@@ -31,6 +31,9 @@ interface UpstreamEntry {
   logoURL?: string;
   identityAddress?: string;
   delegationAddress?: string;
+  submitAddress?: string;
+  submitSignaturesAddress?: string;
+  signingPolicyAddress?: string;
 }
 
 export interface ScanResult {
@@ -143,7 +146,20 @@ export async function scanBifrostImports(): Promise<ScanResult> {
       logoURI: typeof entry.logoURL === "string" ? entry.logoURL.slice(0, 300) : null,
     };
 
-    if (ourAddrs.has(addr)) {
+    // "Do we have this" asks about EVERY role address the entry names, not just the one we key on.
+    // Keying on the delegation address alone staged Luganodes as new on 1 Dec 2026: it had moved its
+    // delegation address on-chain, Bifrost published the new one, and our role table still held the
+    // old one until Flare's next reward epoch. Its identity address, which never moved, was ours.
+    const roles = [
+      entry.identityAddress,
+      entry.delegationAddress,
+      entry.submitAddress,
+      entry.submitSignaturesAddress,
+      entry.signingPolicyAddress,
+    ]
+      .filter((r): r is string => typeof r === "string")
+      .map((r) => r.toLowerCase());
+    if (roles.some((r) => ourAddrs.has(r))) {
       // We already have this provider (by this address OR another role address of the same entity).
       // If a stale candidate exists for it, mark it absorbed.
       const c = candByKey.get(key);
@@ -172,7 +188,16 @@ export async function scanBifrostImports(): Promise<ScanResult> {
       });
       result.refreshed++;
     }
-    // status approved/dismissed/absorbed: leave as-is (already actioned).
+    } else if (c.status === "absorbed") {
+      // Absorbed meant "we already cover this entity". We no longer do (an address moved on-chain
+      // since), so it is a real addition again and goes back to the queue instead of staying hidden.
+      await prisma.importCandidate.update({
+        where: { id: c.id },
+        data: { ...snapshot, status: "pending", lastSeenAt: now },
+      });
+      result.refreshed++;
+    }
+    // status approved/dismissed: leave as-is (already actioned by an admin).
   }
 
   return result;
