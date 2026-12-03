@@ -261,15 +261,34 @@ export async function qualifyProvider(opts: {
       );
     } else {
       const presentCount = mine.filter((m) => uptimeWindowIds.has(m.epochId)).length;
-      const present = `Present in ${presentCount} of ${uptimeEpochIds.length} epochs.`;
+      const n = uptimeEpochIds.length;
+      // Say plainly that ONE epoch is enough: "Present in 5 of 9" alone reads like four misses
+      // against a near-perfect bar. And epochs before the entity first appeared on this network are
+      // not misses, they are epochs in which it did not exist yet, so name them as such.
+      const firstEver = await prisma.providerMetricEpoch.findFirst({
+        where: { network, voter },
+        orderBy: { epochId: "asc" },
+        select: { epochId: true },
+      });
+      const oldest = Math.min(...uptimeEpochIds);
+      const startedInWindow = firstEver != null && firstEver.epochId > oldest;
+      const sinceStart = startedInWindow
+        ? uptimeEpochIds.filter((e) => e >= firstEver!.epochId).length
+        : n;
+      let present: string;
+      if (presentCount === 0) {
+        present = `Absent from all ${n} of the last ${n} epochs. Needs at least 1.`;
+      } else if (startedInWindow && presentCount === sinceStart) {
+        present =
+          `Present in all ${presentCount} epochs since it started (epoch ${firstEver!.epochId}). ` +
+          `Met: needs only 1 of the last ${n}.`;
+      } else {
+        present = `Present in ${presentCount} of the last ${n} epochs. Met: needs only 1.`;
+      }
       uptime =
         presentCount > 0
           ? pass("uptime", "Uptime (last 9 epochs)", present)
-          : fail(
-              "uptime",
-              "Uptime (last 9 epochs)",
-              `${present} Absent from all ${uptimeEpochIds.length} epochs.`
-            );
+          : fail("uptime", "Uptime (last 9 epochs)", present);
     }
 
     // Note: "one provider per network" is NOT a verifiable on-chain criterion. It is an
