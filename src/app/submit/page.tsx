@@ -670,10 +670,6 @@ function SubmitPageInner() {
               <span className="font-medium">{t("submit.qual.votePowerLabel")}</span>{" "}
               <span className="text-muted">{t("submit.qual.votePowerBody")}</span>
             </li>
-            <li>
-              <span className="font-medium">{t("submit.qual.uptimeLabel")}</span>{" "}
-              <span className="text-muted">{t("submit.qual.uptimeBody")}</span>
-            </li>
           </ul>
           <div className="mt-4 rounded border border-themed bg-elev/60 p-3">
             <p className="font-medium">{t("submit.qual.keepTitle")}</p>

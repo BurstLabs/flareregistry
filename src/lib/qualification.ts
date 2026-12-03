@@ -16,6 +16,7 @@ import { prisma } from "./db";
 
 // 30 days / 3.5-day epochs ~= 8.57 -> require ~9 epochs of history for a meaningful uptime read.
 const UPTIME_WINDOW_EPOCHS = 9;
+const ACTIVE_LABEL = "Active in the last ~30 days";
 
 // A qualified entity is revoked after this many consecutive epochs of not submitting (60 days
 // at ~3.5-day epochs).
@@ -128,9 +129,8 @@ export async function qualifyProvider(opts: {
       voter: null,
       qualified: false,
       checks: [
-        unknown("submitting", "Submitting prices", "Not matched to an on-chain FTSO entity."),
+        unknown("active", ACTIVE_LABEL, "Not matched to an on-chain FTSO entity."),
         unknown("votepower", "Sufficient vote power", "Not matched to an on-chain FTSO entity."),
-        unknown("uptime", "Uptime (last 9 epochs)", "Not matched to an on-chain FTSO entity."),
       ],
     };
   }
@@ -182,23 +182,6 @@ export async function qualifyProvider(opts: {
     );
     const lastActive = activeEpochs[0];
 
-    // 1) Submitting prices: active in at least one epoch of the window (present in the signing policy
-    //    and participating, or earning rewards). Only a provider that submitted in NONE of the last
-    //    ~9 epochs is treated as not submitting.
-    const submitting = lastActive
-      ? pass(
-          "submitting",
-          "Submitting prices",
-          lastActive.epochId === latestEpochId
-            ? `Active in epoch ${latestEpochId}.`
-            : `Last active in epoch ${lastActive.epochId}.`
-        )
-      : fail(
-          "submitting",
-          "Submitting prices",
-          `Not active in any of the last ${uptimeWindowIds.size} reward epochs.`
-        );
-
     // 2) Sufficient vote power: the entity's EFFECTIVE consensus weight for the latest epoch is
     //    non-zero. Flare normalises each entity's vote power into a uint16 signing weight (0..65535)
     //    that is its share of total network vote power; an entity's price submissions and rewards
@@ -247,55 +230,58 @@ export async function qualifyProvider(opts: {
             );
     }
 
-    // 3) Uptime: present in at least ONE of the last ~9 epochs. A provider only fails when it has been
-    //    absent from the ENTIRE window, i.e. it has genuinely stopped operating. Requiring near-perfect
-    //    attendance punished a single missed epoch (a restart or brief outage) with ~3.5 days off the
-    //    directory, which is far harsher than an availability signal should be. Honest "unknown" when
-    //    there is not yet enough history.
-    let uptime: Check;
-    if (uptimeEpochIds.length < UPTIME_WINDOW_EPOCHS) {
-      uptime = unknown(
-        "uptime",
-        "Uptime (last 9 epochs)",
-        `Insufficient history (${uptimeEpochIds.length}/${UPTIME_WINDOW_EPOCHS} epochs).`
+    // 1) Active in the last ~30 days: present in the signing policy (or earning rewards) in at least
+    //    ONE of the last ~9 epochs. This used to be two checks, "Submitting prices" and "Uptime (last
+    //    9 epochs)". Once both were relaxed to "at least one epoch of the window" they tested the same
+    //    thing (every metric row on prod carries a signing weight, so present == active) and always
+    //    passed or failed together, so they are one check now. A provider fails only when it is absent
+    //    from the ENTIRE window, i.e. it has genuinely stopped operating: a restart or brief outage
+    //    costs one epoch, and ~3.5 days off the directory for that is far harsher than an availability
+    //    signal should be. Honest "unknown" when the network does not yet have enough history.
+    let active: Check;
+    const n = uptimeEpochIds.length;
+    if (n < UPTIME_WINDOW_EPOCHS) {
+      active = unknown(
+        "active",
+        ACTIVE_LABEL,
+        `Insufficient history (${n}/${UPTIME_WINDOW_EPOCHS} epochs).`
+      );
+    } else if (!lastActive) {
+      active = fail(
+        "active",
+        ACTIVE_LABEL,
+        `Not active in any of the last ${n} reward epochs. Needs at least 1.`
       );
     } else {
-      const presentCount = mine.filter((m) => uptimeWindowIds.has(m.epochId)).length;
-      const n = uptimeEpochIds.length;
-      // Say plainly that ONE epoch is enough: "Present in 5 of 9" alone reads like four misses
-      // against a near-perfect bar. And epochs before the entity first appeared on this network are
-      // not misses, they are epochs in which it did not exist yet, so name them as such.
+      const activeCount = activeEpochs.length;
+      const when =
+        lastActive.epochId === latestEpochId
+          ? `Active in epoch ${latestEpochId}.`
+          : `Last active in epoch ${lastActive.epochId}.`;
+      // Say plainly that ONE epoch is enough: "5 of 9" alone reads like four misses against a
+      // near-perfect bar. And epochs before the entity first appeared on this network are not
+      // misses, they are epochs in which it did not exist yet, so name them as such.
       const firstEver = await prisma.providerMetricEpoch.findFirst({
         where: { network, voter },
         orderBy: { epochId: "asc" },
         select: { epochId: true },
       });
-      const oldest = Math.min(...uptimeEpochIds);
-      const startedInWindow = firstEver != null && firstEver.epochId > oldest;
+      const startedInWindow = firstEver != null && firstEver.epochId > Math.min(...uptimeEpochIds);
       const sinceStart = startedInWindow
         ? uptimeEpochIds.filter((e) => e >= firstEver!.epochId).length
         : n;
-      let present: string;
-      if (presentCount === 0) {
-        present = `Absent from all ${n} of the last ${n} epochs. Needs at least 1.`;
-      } else if (startedInWindow && presentCount === sinceStart) {
-        present =
-          `Present in all ${presentCount} epochs since it started (epoch ${firstEver!.epochId}). ` +
-          `Met: needs only 1 of the last ${n}.`;
-      } else {
-        present = `Present in ${presentCount} of the last ${n} epochs. Met: needs only 1.`;
-      }
-      uptime =
-        presentCount > 0
-          ? pass("uptime", "Uptime (last 9 epochs)", present)
-          : fail("uptime", "Uptime (last 9 epochs)", present);
+      const count =
+        startedInWindow && activeCount === sinceStart
+          ? `Present in all ${activeCount} epochs since it started (epoch ${firstEver!.epochId}).`
+          : `Present in ${activeCount} of the last ${n} epochs.`;
+      active = pass("active", ACTIVE_LABEL, `${when} ${count} Met: needs only 1 of the last ${n}.`);
     }
 
     // Note: "one provider per network" is NOT a verifiable on-chain criterion. It is an
     // operator attestation (we do not cluster entities by operator to detect entity-splitting;
     // that is a case-by-case Management Group judgment). It is surfaced as a self-declared item
     // in the UI, not as a pass/fail qualification check.
-    const checks = [submitting, votepower, uptime];
+    const checks = [active, votepower];
     const qualified = checks.every((c) => c.status === "pass");
     return { network, voter, qualified, checks };
   }

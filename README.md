@@ -39,9 +39,8 @@ Each provider is evaluated against an automatable set of trust and availability 
 sourced from Flare's published reward data:
 
 - **Address on website** (required for new providers; waived for established ones by on-chain tenure)
-- **Submitting prices** (active in the latest reward epoch)
-- **Sufficient vote power** (enough weight to participate in the signing policy)
-- **>=95% uptime over 30 days** (present in at least 95% of the last ~9 reward epochs)
+- **Active in the last ~30 days** (present and submitting in at least 1 of the last 9 reward epochs; only a provider absent from all 9 fails)
+- **Sufficient vote power** (a non-zero signing weight, so its submissions count)
 - **One provider per network** (a single registered entity per network)
 
 A provider is **Qualified** when all automatable checks pass. Qualification **latches**: once
