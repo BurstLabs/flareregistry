@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-03T07:47:03.149Z",
+  "timestamp": "2026-12-03T08:47:02.547Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -3139,7 +3139,7 @@
       "flareregistry": {
         "verified": false,
         "registered": true,
-        "managementGroup": false,
+        "managementGroup": true,
         "qualified": true,
         "network": "flare",
         "feePercent": 20,
@@ -9658,7 +9658,7 @@
       "flareregistry": {
         "verified": false,
         "registered": true,
-        "managementGroup": false,
+        "managementGroup": true,
         "qualified": true,
         "network": "songbird",
         "feePercent": 20,
