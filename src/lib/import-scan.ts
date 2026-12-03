@@ -187,7 +187,6 @@ export async function scanBifrostImports(): Promise<ScanResult> {
         data: { ...snapshot, lastSeenAt: now },
       });
       result.refreshed++;
-    }
     } else if (c.status === "absorbed") {
       // Absorbed meant "we already cover this entity". We no longer do (an address moved on-chain
       // since), so it is a real addition again and goes back to the queue instead of staying hidden.
