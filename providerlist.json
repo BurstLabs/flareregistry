@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-07T22:59:05.758Z",
+  "timestamp": "2026-12-07T23:18:40.504Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -2416,7 +2416,13 @@
         "logoHash": "13580aba04c15c9a54b2932dce2234930a77734f71a2a730e31fb9846066ef0a",
         "status": "listed",
         "updatedAt": null,
-        "attestedAt": null
+        "attestedAt": null,
+        "succession": {
+          "previousIdentity": "0x1c2bB2CA14914a462AB7268DE4A48eF6445116c2",
+          "currentIdentity": "0xf697CEF9e0be6Bebac06410a5Bcc56F7E8F52835",
+          "delegationAddress": "0x1c2bB2CA14914a462AB7268DE4A48eF6445116c2",
+          "date": "2024-11-22T18:34:06.000Z"
+        }
       }
     },
     {
@@ -5428,39 +5434,62 @@
       "url": "https://luganodes.com",
       "address": "0xB53F6CFaB63CAbFc255c702ebeB273510DB541d7",
       "logoURI": "https://raw.githubusercontent.com/BurstLabs/flareregistry/main/assets/0xB53F6CFaB63CAbFc255c702ebeB273510DB541d7.png",
-      "listed": false,
+      "listed": true,
       "flareregistry": {
         "verified": false,
-        "registered": false,
+        "registered": true,
         "managementGroup": false,
-        "qualified": false,
-        "network": null,
-        "feePercent": null,
-        "votePower": null,
-        "votePowerCapped": null,
-        "feedCount": null,
-        "activeSince": null,
-        "lastEpoch": null,
-        "delegatorRewardLastEpoch": null,
-        "feeRewardLastEpoch": null,
-        "entity": null,
-        "validators": [],
+        "qualified": true,
+        "network": "flare",
+        "feePercent": 20,
+        "votePower": "0",
+        "votePowerCapped": "0",
+        "feedCount": 62,
+        "activeSince": "2023-10",
+        "lastEpoch": 456,
+        "delegatorRewardLastEpoch": "0",
+        "feeRewardLastEpoch": "36329342079935970699569",
+        "entity": {
+          "identity": "0x3887d51081D03Ee6b1ad8Bd0Dc4E2Ec88683a109",
+          "submit": "0x473620d640e7dF8B36b6042b3CCb2891ACF8bb0E",
+          "submitSignatures": "0x8B821b7676f900F89fcc9fb1Dd50696d0749c6aF",
+          "signingPolicy": "0xd49fC3CdEeb888734734C485c4d1cA26372980e0",
+          "delegation": "0x993f570CAAf74bA2Ef2581BdB66aE2b77C90784c"
+        },
+        "validators": [
+          {
+            "nodeId": "NodeID-MWNqxgXd8itY143jaNyq8aMYTeV1RXJgS",
+            "feePercent": 10,
+            "uptimePercent": 99.9895,
+            "connected": true,
+            "weight": "299105008519831818",
+            "selfBond": "25000000000000000",
+            "delegatedWeight": "274105008519831818",
+            "delegatorCount": 376
+          }
+        ],
         "selfDeclared": {
           "privateNode": null,
           "algorithm": null,
           "singleEntity": null
         },
         "qualification": {
-          "qualifiedSince": null,
-          "lastSubmittedEpoch": null,
-          "epochsSinceSubmit": null,
-          "epochsUntilRevoke": null,
+          "qualifiedSince": "2026-06-22T23:47:19.390Z",
+          "lastSubmittedEpoch": 456,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
           "revokeAfterEpochs": 17
         },
         "logoHash": "fbfee1a0d49a6456c1c7c36f0368449d44bb5876c93de2bd95eea92251b933a9",
-        "status": "dormant",
+        "status": "listed",
         "updatedAt": null,
-        "attestedAt": null
+        "attestedAt": null,
+        "succession": {
+          "previousIdentity": "0x3887d51081D03Ee6b1ad8Bd0Dc4E2Ec88683a109",
+          "currentIdentity": "0x5e8E2066d13e158007aeB6D9B8Dd25C3fb399D8b",
+          "delegationAddress": "0xB53F6CFaB63CAbFc255c702ebeB273510DB541d7",
+          "date": "2026-11-30T07:27:26.000Z"
+        }
       }
     },
     {
@@ -10431,7 +10460,13 @@
         "logoHash": "e3cc4e1bf8ac9d1ef824f589f6708af9062b776d3799efa002adaa524eb9c7c0",
         "status": "listed",
         "updatedAt": null,
-        "attestedAt": null
+        "attestedAt": null,
+        "succession": {
+          "previousIdentity": "0x0FA72D3912d1C530AB1f6a8A9fB61C672947E964",
+          "currentIdentity": "0xDbB159Ee372D58d2653023bF1c5ab5678b842870",
+          "delegationAddress": "0x0FA72D3912d1C530AB1f6a8A9fB61C672947E964",
+          "date": "2024-06-17T08:42:12.000Z"
+        }
       }
     },
     {
@@ -10761,7 +10796,13 @@
         "logoHash": "b43d4bee62a0ddb14ab79d05c9e62fde563dc7bd8212d5702c2e3b55cb1d7193",
         "status": "listed",
         "updatedAt": "2026-06-30T19:25:48.000Z",
-        "attestedAt": "2026-06-30T19:25:47.592Z"
+        "attestedAt": "2026-06-30T19:25:47.592Z",
+        "succession": {
+          "previousIdentity": "0xfB9197720329a80191BA140844E96DCcAD149014",
+          "currentIdentity": "0xEE6f6572cfeB3467CE5F3572Bea7c5FD6d2b1725",
+          "delegationAddress": "0xfB9197720329a80191BA140844E96DCcAD149014",
+          "date": "2024-05-02T20:12:30.000Z"
+        }
       }
     },
     {
@@ -11193,7 +11234,13 @@
         "logoHash": "1e1b0ed1d3bf229bfc17bfed1870d9a50e0c4caf603752d3683768e24485b1e7",
         "status": "departed",
         "updatedAt": null,
-        "attestedAt": null
+        "attestedAt": null,
+        "succession": {
+          "previousIdentity": "0x1a696Acb220a4f76153c779f828d0Ba99028770a",
+          "currentIdentity": "0xC280759EEFc65BF0AC29cCdAC2d8eCe0B2519F8B",
+          "delegationAddress": "0x1a696Acb220a4f76153c779f828d0Ba99028770a",
+          "date": "2024-07-23T14:44:03.000Z"
+        }
       }
     },
     {
