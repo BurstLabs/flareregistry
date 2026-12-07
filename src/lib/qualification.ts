@@ -13,6 +13,14 @@
 // identity signal, not a sybil guarantee.
 
 import { prisma } from "./db";
+import {
+  chainOf,
+  collapseChains,
+  entityWhere,
+  expandAddresses,
+  getSuccessionLinks,
+  mergeEpochRows,
+} from "./succession";
 
 // 30 days / 3.5-day epochs ~= 8.57 -> require ~9 epochs of history for a meaningful uptime read.
 const UPTIME_WINDOW_EPOCHS = 9;
@@ -134,17 +142,14 @@ export async function qualifyProvider(opts: {
   // BOTH Flare and Songbird, so match ALL of them and pick the network whose checklist QUALIFIES (or
   // the best one if none qualify), instead of an arbitrary findFirst that could show one network's
   // failing checks while the other network qualifies.
-  const matchedEntities = await prisma.providerOnchain.findMany({
-    where: {
-      OR: [
-        { voter: { in: addrs } },
-        { delegationAddress: { in: addrs } },
-        { submitAddress: { in: addrs } },
-        { submitSignaturesAddress: { in: addrs } },
-        { signingPolicyAddress: { in: addrs } },
-      ],
-    },
-  });
+  // Identities linked by a delegation-address handover are one provider (see succession.ts): the
+  // addresses widen to the whole chain, and when several matched rows belong to one chain the newest
+  // identity that has a row is the one evaluated. With no link this is the plain match it always was.
+  const links = await getSuccessionLinks();
+  const matchedEntities = collapseChains(
+    links,
+    await prisma.providerOnchain.findMany({ where: entityWhere(links, addrs) }),
+  );
   const entity = matchedEntities[0] ?? null;
 
   if (!entity) {
@@ -189,9 +194,14 @@ export async function qualifyProvider(opts: {
       .slice(0, UPTIME_WINDOW_EPOCHS);
     const uptimeWindowIds = new Set(uptimeEpochIds);
 
-    const mine = await prisma.providerMetricEpoch.findMany({
-      where: { network, voter, epochId: { in: windowEpochIds } },
-    });
+    // Every identity in the voter's succession chain contributes its epochs (just the voter itself
+    // when it has no handover); an epoch both identities hold keeps the larger signing weight.
+    const chainVoters = chainOf(links, network, voter);
+    const mine = mergeEpochRows(
+      await prisma.providerMetricEpoch.findMany({
+        where: { network, voter: { in: chainVoters }, epochId: { in: windowEpochIds } },
+      }),
+    );
     // Judge activity over the WHOLE window, not just the newest epoch: an operator restart or a brief
     // outage costs one epoch, and dropping a provider off the directory for ~3.5 days over a single
     // blip is far harsher than "is this provider still operating?" warrants. A provider fails only
@@ -292,7 +302,7 @@ export async function qualifyProvider(opts: {
       // near-perfect bar. And epochs before the entity first appeared on this network are not
       // misses, they are epochs in which it did not exist yet, so name them as such.
       const firstEver = await prisma.providerMetricEpoch.findFirst({
-        where: { network, voter },
+        where: { network, voter: { in: chainVoters } },
         orderBy: { epochId: "asc" },
         select: { epochId: true },
       });
@@ -327,6 +337,18 @@ export async function qualifyProvider(opts: {
   const failCount = (r: Qualification) => r.checks.filter((c) => c.status === "fail").length;
   results.sort((a, b) => failCount(a) - failCount(b));
   return results[0];
+}
+
+/** A listing's addresses plus the identities of any handover chain they touch, on either network. */
+function withChain(links: Awaited<ReturnType<typeof getSuccessionLinks>>, addresses: string[]): string[] {
+  if (!links.length) return addresses;
+  return [
+    ...new Set([
+      ...addresses,
+      ...expandAddresses(links, "flare", addresses),
+      ...expandAddresses(links, "songbird", addresses),
+    ]),
+  ];
 }
 
 /**
@@ -493,8 +515,9 @@ export async function latchedQualifiedByAddresses(
     }
   }
   const out = new Map<string, boolean>();
+  const links = await getSuccessionLinks();
   for (const p of addressSets) {
-    out.set(p.id, p.addresses.some((a) => qualifiedAddrs.has(a.toLowerCase())));
+    out.set(p.id, withChain(links, p.addresses).some((a) => qualifiedAddrs.has(a.toLowerCase())));
   }
   return out;
 }
@@ -545,9 +568,10 @@ export async function latchedRiskByAddresses(
   }
 
   const out = new Map<string, QualRisk>();
+  const links = await getSuccessionLinks();
   for (const p of addressSets) {
     let st: (typeof states)[number] | undefined;
-    for (const a of p.addresses) {
+    for (const a of withChain(links, p.addresses)) {
       const s = stateByAddr.get(a.toLowerCase());
       // Prefer a qualified state if the provider matches multiple networks.
       if (s && (!st || (s.qualified && !st.qualified))) st = s;

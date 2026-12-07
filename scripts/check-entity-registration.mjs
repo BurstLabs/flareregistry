@@ -66,8 +66,37 @@ async function main() {
     for (const a of [e.voter, e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress])
       if (a) known.add(a.toLowerCase());
 
+  // IDENTITY SUCCESSION. An address that a delegation-address handover (ProviderSuccession) connects
+  // to an identity we do hold a ProviderOnchain row for is not dormant: the feed matches it to that
+  // entity through the chain (src/lib/succession.ts). Same expansion, in plain JS: grow a set from the
+  // address through every link until nothing new appears.
+  let links = [];
+  try {
+    links = await prisma.providerSuccession.findMany();
+  } catch {
+    links = []; // table not migrated yet
+  }
+  const voters = new Set(entities.map((e) => `${e.network}:${e.voter.toLowerCase()}`));
+  const chainHoldsEntity = (address) => {
+    for (const net of ["flare", "songbird"]) {
+      const nl = links.filter((l) => l.network === net);
+      const set = new Set([address.toLowerCase()]);
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const l of nl) {
+          const hit = set.has(l.delegationAddress.toLowerCase()) || set.has(l.fromIdentity.toLowerCase()) || set.has(l.toIdentity.toLowerCase());
+          if (!hit) continue;
+          for (const id of [l.fromIdentity.toLowerCase(), l.toIdentity.toLowerCase()])
+            if (!set.has(id)) { set.add(id); grew = true; }
+        }
+      }
+      if ([...set].some((x) => voters.has(`${net}:${x}`))) return true;
+    }
+    return false;
+  };
+
   const unpublished = providers.filter(
-    (p) => !p.addresses.some((a) => a.verified || known.has(a.address.toLowerCase()))
+    (p) => !p.addresses.some((a) => a.verified || known.has(a.address.toLowerCase()) || chainHoldsEntity(a.address))
   );
   const rows = unpublished.flatMap((p) => p.addresses.map((a) => ({ p, a })));
   console.log(`${unpublished.length} listings we publish nowhere, ${rows.length} addresses to check`);

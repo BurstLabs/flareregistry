@@ -4,6 +4,7 @@
 
 import { prisma } from "./db";
 import { toNodeId } from "./validators";
+import { collapseChains, entityWhere, getSuccessionLinks } from "./succession";
 
 /**
  * True if `address` is one of the registered on-chain FTSO entity addresses (any of the five
@@ -69,17 +70,9 @@ async function entityForAddresses(addresses: string[]): Promise<ProviderMetrics 
   // A provider may be a registered entity on BOTH Flare and Songbird. Match all of them and pick
   // DETERMINISTICALLY: prefer the most recently active network (highest lastEpochSeen), tie-broken by
   // network name. (findFirst alone returned an arbitrary, non-deterministic network.)
-  const matches = await prisma.providerOnchain.findMany({
-    where: {
-      OR: [
-        { voter: { in: addrs } },
-        { delegationAddress: { in: addrs } },
-        { submitAddress: { in: addrs } },
-        { submitSignaturesAddress: { in: addrs } },
-        { signingPolicyAddress: { in: addrs } },
-      ],
-    },
-  });
+  // Widened through delegation-address handovers (succession.ts); the plain match when there are none.
+  const links = await getSuccessionLinks();
+  const matches = collapseChains(links, await prisma.providerOnchain.findMany({ where: entityWhere(links, addrs) }));
   if (!matches.length) return null;
   matches.sort(
     (a, b) => b.lastEpochSeen - a.lastEpochSeen || a.network.localeCompare(b.network)

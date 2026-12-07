@@ -2,6 +2,7 @@ import type { ConductDirectoryView } from "@/lib/governance";
 import { prisma } from "@/lib/db";
 import { getChain } from "@/lib/chains";
 import { metricsForProviders, formatWeiCompact } from "@/lib/metrics";
+import { chainIdentities, collapseChains, getSuccessionLinks } from "@/lib/succession";
 import {
   qualifyProviders,
   latchedQualifiedByAddresses,
@@ -95,6 +96,30 @@ export default async function Home({
       (a) => a.verified || a.entityRegistered || onchainAddrs.has(a.address.toLowerCase())
     )
   );
+
+  // An address a delegation-address handover leads from to an entity row counts as matched, the same
+  // rule the feed and the provider page use (lib/succession.ts). Without it the listing would read
+  // "Dormant" and "Departed" until the new identity shows up in the reward data.
+  const successionLinks = await getSuccessionLinks();
+  if (successionLinks.length) {
+    for (const p of all)
+      for (const a of p.addresses) {
+        const key = a.address.toLowerCase();
+        if (entityByAddr.has(key)) continue;
+        for (const net of ["flare", "songbird"]) {
+          const ids = new Set(chainIdentities(successionLinks, net, [key]));
+          if (!ids.size) continue;
+          const hit = collapseChains(
+            successionLinks,
+            onchainEntities.filter((e) => e.network === net && ids.has(e.voter.toLowerCase())),
+          )[0];
+          if (hit) {
+            entityByAddr.set(key, hit);
+            break;
+          }
+        }
+      }
+  }
 
   const latched = await latchedQualifiedByAddresses(
     all.map((p) => ({ id: p.id, addresses: p.addresses.map((a) => a.address) }))

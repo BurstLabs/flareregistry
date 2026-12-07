@@ -16,6 +16,15 @@ import {
   claimAnchor,
   NEW_PROVIDER_WINDOW_DAYS,
 } from "@/lib/governance";
+import {
+  chainIdentities,
+  chainOf,
+  collapseChains,
+  entityWhere,
+  getSuccessionLinks,
+  mergeEpochRows,
+  successionView,
+} from "@/lib/succession";
 import { ProviderDetailClient, type DetailData } from "@/components/provider-detail-client";
 import { fetchRemovableMemberViews, fetchVotingRecord } from "@/lib/mg-votes";
 import { isProtectedMember } from "@/lib/protected-members";
@@ -64,11 +73,16 @@ export default async function ProviderDetail({
   const qual = qualMap.get(p.id);
 
   // Per-epoch history for the matched entity (for the trend).
+  // Every identity in the matched voter's handover chain contributes its epochs; one row per epoch,
+  // the larger signing weight winning when two identities both hold the epoch.
+  const historyLinks = await getSuccessionLinks();
   const historyRows = metrics
-    ? await prisma.providerMetricEpoch.findMany({
-        where: { network: metrics.network, voter: metrics.voter },
-        orderBy: { epochId: "asc" },
-      })
+    ? mergeEpochRows(
+        await prisma.providerMetricEpoch.findMany({
+          where: { network: metrics.network, voter: { in: chainOf(historyLinks, metrics.network, metrics.voter) } },
+          orderBy: { epochId: "asc" },
+        }),
+      )
     : [];
 
   // Per-validator stats (fee/uptime/connected) for this entity's node ids, joined by nodeId.
@@ -89,17 +103,13 @@ export default async function ProviderDetail({
   // The full registered on-chain entity (all five role addresses) for each network this provider
   // is matched on, so the detail page can show the entity's complete on-chain identity.
   const lowerAddrs = addresses.map((a) => a.toLowerCase());
-  const entities = await prisma.providerOnchain.findMany({
-    where: {
-      OR: [
-        { voter: { in: lowerAddrs } },
-        { delegationAddress: { in: lowerAddrs } },
-        { submitAddress: { in: lowerAddrs } },
-        { submitSignaturesAddress: { in: lowerAddrs } },
-        { signingPolicyAddress: { in: lowerAddrs } },
-      ],
-    },
-  });
+  // Widened through delegation-address handovers: identities linked by one are one provider, and the
+  // newest identity that has an entity row is the one shown (lib/succession.ts).
+  const successionLinks = await getSuccessionLinks();
+  const entities = collapseChains(
+    successionLinks,
+    await prisma.providerOnchain.findMany({ where: entityWhere(successionLinks, lowerAddrs) }),
+  );
   const entityRoleAddrs = new Set(
     entities.flatMap((e) =>
       [e.voter, e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress]
@@ -341,7 +351,20 @@ export default async function ProviderDetail({
     descriptions,
     departed,
     // Same rule as the feed: registered but not yet taking part, so no entity matches the address.
-    dormant: p.addresses.some((a) => a.entityRegistered && !entityRoleAddrs.has(a.address.toLowerCase())),
+    dormant: p.addresses.some(
+      (a) =>
+        a.entityRegistered &&
+        !entityRoleAddrs.has(a.address.toLowerCase()) &&
+        // An address a handover chain leads from to an entity row is not dormant: see lib/succession.
+        !entities.some((e) => chainIdentities(successionLinks, e.network, [a.address]).includes(e.voter.toLowerCase())),
+    ),
+    succession: (() => {
+      for (const e of entities) {
+        const v = successionView(successionLinks, e.network, [...lowerAddrs, e.voter]);
+        if (v) return v;
+      }
+      return null;
+    })(),
     url: p.url,
     logo: cardLogo(p.logoPath, p.logoURI),
     verified: p.source === "submitted",

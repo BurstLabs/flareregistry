@@ -273,6 +273,39 @@
           "format": "date-time",
           "description": "When this address last proved control by signature. Null if never claimed."
         },
+        "succession": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Present only when this entry's identity took over a delegation address from another identity, or handed it on (EntityManager DelegationAddressRegistrationConfirmed, read from the chain). The two identities are treated as one provider: the listing is matched through the chain of identities and the earlier identity's epochs count toward its history. Absent for every other entry.",
+          "required": [
+            "previousIdentity",
+            "currentIdentity",
+            "delegationAddress",
+            "date"
+          ],
+          "properties": {
+            "previousIdentity": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "description": "The identity that held the delegation address before."
+            },
+            "currentIdentity": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "description": "The identity that confirmed it after."
+            },
+            "delegationAddress": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "description": "The delegation address that moved."
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the handover was confirmed on-chain."
+            }
+          }
+        },
         "entity": {
           "type": [
             "object",

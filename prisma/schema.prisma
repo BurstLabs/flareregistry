@@ -1719,3 +1719,29 @@ model MailQuotaWarning {
   failed Int      @default(0)
   sentAt DateTime @default(now())
 }
+
+// IDENTITY SUCCESSION: a delegation address confirmed by one provider identity (voter) and later by
+// another. The delegation address is where delegators' vote power sits, so the two identities are one
+// provider for listing purposes: a listing finds its entity through the chain of identities and the
+// track record carries over. Each identity's own metric rows are never changed. Written by
+// scripts/sync-successions.mjs from EntityManager DelegationAddressRegistrationConfirmed events;
+// rows are facts about the chain and are never deleted. Read by src/lib/succession.ts.
+model ProviderSuccession {
+  id      String @id @default(cuid())
+  // "flare" or "songbird".
+  network String
+
+  /// Identity that held the delegation address before, lowercased.
+  fromIdentity      String
+  /// Identity that confirmed it after, lowercased.
+  toIdentity        String
+  delegationAddress String
+  confirmedAt       DateTime
+  blockNumber       Int
+  txHash            String
+
+  createdAt DateTime @default(now())
+
+  @@unique([network, fromIdentity, toIdentity, delegationAddress])
+  @@index([network, delegationAddress])
+}

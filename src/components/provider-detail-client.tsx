@@ -34,6 +34,8 @@ export interface DetailData {
   departed: boolean;
   /** Holds an on-chain registration that never took part; feed status "dormant". */
   dormant: boolean;
+  /** The delegation address moved from one identity to another; the two count as one provider. */
+  succession: { previousIdentity: string; currentIdentity: string; delegationAddress: string; date: string } | null;
   url: string;
   logo: string;
   verified: boolean;
@@ -305,6 +307,10 @@ function MgRejoin({ mg }: { mg: MgView }) {
   );
 }
 
+function shortId(a: string): string {
+  return `${a.slice(0, 6)}...${a.slice(-4)}`;
+}
+
 function day(iso: string | null | undefined): string | null {
   if (!iso) return null;
   return new Date(iso).toLocaleDateString(undefined, {
@@ -467,6 +473,16 @@ export function ProviderDetailClient({ data: d }: { data: DetailData }) {
           </div>
         </div>
       </div>
+
+      {d.succession && (
+        <p className="mt-4 rounded-lg border border-themed bg-elev/50 px-4 py-3 text-sm text-muted">
+          {t("detail.succession", {
+            previous: shortId(d.succession.previousIdentity),
+            current: shortId(d.succession.currentIdentity),
+            date: day(d.succession.date) ?? d.succession.date,
+          })}
+        </p>
+      )}
 
       {d.governance?.caseId &&
         (d.governance.underReview || d.governance.suspended || d.governance.pending) && (

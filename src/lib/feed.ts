@@ -108,6 +108,15 @@ export interface FeedProviderExtras {
   attestedAt: string | null;
   // Governance (Management Group flag mechanism). Present so third parties can show the same
   // public status. underReview = an open flag case; suspended = a DENIED outcome.
+  // Present only when the entry's identity took over a delegation address from another identity (or
+  // handed it on). The two identities are one provider here: the listing is matched through the chain
+  // and the earlier identity's epochs count toward its history. Absent for every other entry.
+  succession?: {
+    previousIdentity: string;
+    currentIdentity: string;
+    delegationAddress: string;
+    date: string; // ISO timestamp of the handover
+  };
   governance?: {
     underReview: boolean;
     suspended: boolean;
@@ -262,6 +271,30 @@ export async function buildProviderList(): Promise<ProviderList> {
     }
   }
 
+  // Identities linked by a delegation-address handover are one provider (succession.ts). An address a
+  // handover touches resolves through the chain, to the newest identity that has an entity row; every
+  // other address keeps the plain address match above, so providers without a link are unchanged.
+  const { getSuccessionLinks, chainIdentities, collapseChains, successionView } = await import("./succession");
+  const links = await getSuccessionLinks();
+  const resolveEntity = (network: string | null, address: string) => {
+    if (!network) return { entity: undefined, viaSuccession: false };
+    const direct = entityByNetworkAddress.get(`${network}:${address.toLowerCase()}`);
+    const ids = chainIdentities(links, network, [address]);
+    if (!ids.length) return { entity: direct, viaSuccession: false };
+    const set = new Set([address.toLowerCase(), ...ids]);
+    const matched = collapseChains(
+      links,
+      entities.filter(
+        (e) =>
+          e.network === network &&
+          [e.voter, e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress].some(
+            (x) => x && set.has(x.toLowerCase()),
+          ),
+      ),
+    );
+    return { entity: matched[0] ?? direct, viaSuccession: matched.length > 0 };
+  };
+
   // Validator (P-chain node) stats for every provider, loaded once and keyed by "network:nodeId" so
   // each entry can join its entity's node ids without an N+1 query.
   const { allValidatorsByNetworkNode, toNodeId } = await import("./validators");
@@ -288,7 +321,7 @@ export async function buildProviderList(): Promise<ProviderList> {
   // latch. Dropping it would unlist a currently-listed entry.
   const isPublishable = (a: (typeof addresses)[number]) => {
     const net = getChain(a.chainId)?.key;
-    if (net && entityByNetworkAddress.has(`${net}:${a.address.toLowerCase()}`)) return true;
+    if (net && resolveEntity(net, a.address).entity) return true;
     if (a.verified) return true;
     // A confirmed EntityManager registration that the reward data does not carry. Without this,
     // a named entity Flare's explorer shows has no live source for its name and falls back to an
@@ -311,11 +344,18 @@ export async function buildProviderList(): Promise<ProviderList> {
     // Match the entity on THIS entry's network (derived from its chainId), not address alone, so a
     // role address shared across Flare and Songbird resolves to the right-network entity.
     const entryNetwork = getChain(a.chainId)?.key ?? null;
-    const entity = entryNetwork
-      ? entityByNetworkAddress.get(`${entryNetwork}:${a.address.toLowerCase()}`)
-      : undefined;
+    const { entity, viaSuccession } = resolveEntity(entryNetwork, a.address);
     const latest = entity ? latestByVoter.get(`${entity.network}:${entity.voter}`) : undefined;
-    const publishedAddress = entity?.delegationAddress ?? a.address;
+    // A listing that reached its entity through a handover and holds none of the entity's own addresses
+    // keeps publishing the address it holds: the entity's delegation address may be a different one.
+    const holdsEntityAddress =
+      !!entity &&
+      [entity.voter, entity.delegationAddress, entity.submitAddress, entity.submitSignaturesAddress, entity.signingPolicyAddress].some(
+        (x) => x && x.toLowerCase() === a.address.toLowerCase(),
+      );
+    const publishedAddress = viaSuccession && !holdsEntityAddress ? a.address : (entity?.delegationAddress ?? a.address);
+    const successionInfo =
+      entity && entryNetwork ? successionView(links, entryNetwork, [a.address, entity.voter]) : null;
     const providerId = providerIdByAddress.get(a.address.toLowerCase()) ?? "";
     const risk = riskByProvider.get(providerId);
     const gov = govByProvider.get(providerId);
@@ -444,6 +484,16 @@ export async function buildProviderList(): Promise<ProviderList> {
           ? a.contentUpdatedAt.toISOString()
           : null,
       attestedAt: a.attestedAt ? a.attestedAt.toISOString() : null,
+      ...(successionInfo
+        ? {
+            succession: {
+              previousIdentity: toChecksum(successionInfo.previousIdentity),
+              currentIdentity: toChecksum(successionInfo.currentIdentity),
+              delegationAddress: toChecksum(successionInfo.delegationAddress),
+              date: successionInfo.date,
+            },
+          }
+        : {}),
       ...(govByProvider.get(providerId)
         ? { governance: govByProvider.get(providerId) }
         : {}),
