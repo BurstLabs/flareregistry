@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-07T23:18:44.301Z",
+  "timestamp": "2026-12-07T23:18:50.471Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -89,12 +89,12 @@
           {
             "nodeId": "NodeID-3tx749xYxFY3q6jkH4msGnygsUVMqZJ8d",
             "feePercent": 20,
-            "uptimePercent": 99.7336,
+            "uptimePercent": 99.7348,
             "connected": true,
-            "weight": "72876550615842425",
+            "weight": "74238650615842425",
             "selfBond": "5000000000000000",
-            "delegatedWeight": "67876550615842425",
-            "delegatorCount": 23
+            "delegatedWeight": "69238650615842425",
+            "delegatorCount": 24
           }
         ],
         "selfDeclared": {
@@ -237,7 +237,7 @@
           {
             "nodeId": "NodeID-NCfvDEdDv8tuVDxWLB1ShJToQ7qAcca2B",
             "feePercent": 20,
-            "uptimePercent": 99.8876,
+            "uptimePercent": 99.8882,
             "connected": true,
             "weight": "44684653082044635",
             "selfBond": "3000000000000000",
@@ -344,12 +344,12 @@
           {
             "nodeId": "NodeID-9Np7kEQYzPmuUSbfhDk3P56WSmWXBfGRX",
             "feePercent": 20,
-            "uptimePercent": 99.7994,
-            "connected": true,
-            "weight": "36375692101455400",
+            "uptimePercent": 99.4463,
+            "connected": false,
+            "weight": "36313192101455400",
             "selfBond": "2500000000000000",
-            "delegatedWeight": "33875692101455400",
-            "delegatorCount": 47
+            "delegatedWeight": "33813192101455400",
+            "delegatorCount": 46
           }
         ],
         "selfDeclared": {
@@ -462,7 +462,7 @@
           {
             "nodeId": "NodeID-NHdoCbjV2qnAqdFFw6ZesXcGG9CWjxt77",
             "feePercent": 20,
-            "uptimePercent": 99.9298,
+            "uptimePercent": 99.9332,
             "connected": true,
             "weight": "52490823289651190",
             "selfBond": "3500000000000000",
@@ -523,10 +523,10 @@
             "feePercent": 20,
             "uptimePercent": 99.97,
             "connected": true,
-            "weight": "90953205977362002",
+            "weight": "89753125977362002",
             "selfBond": "13500000000000000",
-            "delegatedWeight": "77453205977362002",
-            "delegatorCount": 102
+            "delegatedWeight": "76253125977362002",
+            "delegatorCount": 101
           }
         ],
         "selfDeclared": {
@@ -659,7 +659,7 @@
           {
             "nodeId": "NodeID-EPLACd344ouymyJAQYXZBvbmU3NJ6ooeB",
             "feePercent": 20,
-            "uptimePercent": 99.8995,
+            "uptimePercent": 99.9002,
             "connected": true,
             "weight": "46982420000976731",
             "selfBond": "20000000000000000",
@@ -669,7 +669,7 @@
           {
             "nodeId": "NodeID-FDR3CXdwP3H3Zz9QKfL61fk56zkPEgdFV",
             "feePercent": 20,
-            "uptimePercent": 99.9935,
+            "uptimePercent": 99.9936,
             "connected": true,
             "weight": "298968668996545931",
             "selfBond": "20000000000000000",
@@ -679,22 +679,22 @@
           {
             "nodeId": "NodeID-AFor3TgDtzsV8kK8sjqkneuUKpv8tbNwM",
             "feePercent": 20,
-            "uptimePercent": 99.9839,
+            "uptimePercent": 99.9841,
             "connected": true,
-            "weight": "24223901000000000",
+            "weight": "24273901000000000",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "4223901000000000",
-            "delegatorCount": 13
+            "delegatedWeight": "4273901000000000",
+            "delegatorCount": 14
           },
           {
             "nodeId": "NodeID-AFor4y2SR55vTb8wtqrJ1gkxPiwdzFTEE",
             "feePercent": 20,
             "uptimePercent": 99.9962,
             "connected": true,
-            "weight": "221319010731145273",
+            "weight": "220068248736181023",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "201319010731145273",
-            "delegatorCount": 35
+            "delegatedWeight": "200068248736181023",
+            "delegatorCount": 33
           }
         ],
         "selfDeclared": {
@@ -748,11 +748,11 @@
           {
             "nodeId": "NodeID-FLPF99Gi1c79NGHw7GYyhttWPVxpCq713",
             "feePercent": 20,
-            "uptimePercent": 99.981,
+            "uptimePercent": 99.9811,
             "connected": true,
-            "weight": "85778670517123060",
+            "weight": "89240380053323416",
             "selfBond": "10000000000000000",
-            "delegatedWeight": "75778670517123060",
+            "delegatedWeight": "79240380053323416",
             "delegatorCount": 59
           }
         ],
@@ -809,10 +809,10 @@
             "feePercent": 10,
             "uptimePercent": 99.9908,
             "connected": true,
-            "weight": "170072017914122016",
+            "weight": "168036046060606452",
             "selfBond": "13333333000000000",
-            "delegatedWeight": "156738684914122016",
-            "delegatorCount": 320
+            "delegatedWeight": "154702713060606452",
+            "delegatorCount": 316
           }
         ],
         "selfDeclared": {
@@ -925,7 +925,7 @@
           {
             "nodeId": "NodeID-DcUJTi6u5Xoutgr1A25iMu4Rp5JEbsEqr",
             "feePercent": 20,
-            "uptimePercent": 99.991,
+            "uptimePercent": 99.9911,
             "connected": true,
             "weight": "156000000000000000",
             "selfBond": "10400000000000000",
@@ -984,7 +984,7 @@
           {
             "nodeId": "NodeID-KRkND3cB1bYaWt71CSQdCUjRSR95d3cNz",
             "feePercent": 20,
-            "uptimePercent": 99.9898,
+            "uptimePercent": 99.9865,
             "connected": true,
             "weight": "202684207201229881",
             "selfBond": "20000000000000000",
@@ -994,7 +994,7 @@
           {
             "nodeId": "NodeID-K5oMYbGkADUJeAxJaZgVFDtCxCH2gFtAA",
             "feePercent": 20,
-            "uptimePercent": 100,
+            "uptimePercent": 99.7868,
             "connected": true,
             "weight": "14089100000000000",
             "selfBond": "14089100000000000",
@@ -1004,7 +1004,7 @@
           {
             "nodeId": "NodeID-J78JH6xKf59nTSxTDuWK1aD7YGcgkMTu3",
             "feePercent": 20,
-            "uptimePercent": 99.9974,
+            "uptimePercent": 99.9944,
             "connected": true,
             "weight": "217202484646089669",
             "selfBond": "20000000000000000",
@@ -1124,15 +1124,15 @@
             "feePercent": 20,
             "uptimePercent": 99.9933,
             "connected": true,
-            "weight": "68380924527041936",
+            "weight": "65488534150628957",
             "selfBond": "15000000000000000",
-            "delegatedWeight": "53380924527041936",
-            "delegatorCount": 66
+            "delegatedWeight": "50488534150628957",
+            "delegatorCount": 63
           },
           {
             "nodeId": "NodeID-P4T4uKqveVxjZZXVdADHENdnCKnsCFvDE",
             "feePercent": 20,
-            "uptimePercent": 99.9862,
+            "uptimePercent": 99.9865,
             "connected": true,
             "weight": "239965614838075531",
             "selfBond": "16000000000000000",
@@ -1193,15 +1193,15 @@
             "feePercent": 12.5,
             "uptimePercent": 99.9679,
             "connected": true,
-            "weight": "126219584027850452",
+            "weight": "130866506757076758",
             "selfBond": "13340000000000000",
-            "delegatedWeight": "112879584027850452",
-            "delegatorCount": 149
+            "delegatedWeight": "117526506757076758",
+            "delegatorCount": 150
           },
           {
             "nodeId": "NodeID-DWh5dWPjkxHRsXJiNK5KQcEm5rDwEzikE",
             "feePercent": 20,
-            "uptimePercent": 99.9894,
+            "uptimePercent": 99.9895,
             "connected": true,
             "weight": "142971538528392651",
             "selfBond": "20000000000000000",
@@ -1213,10 +1213,10 @@
             "feePercent": 10,
             "uptimePercent": 99.9918,
             "connected": true,
-            "weight": "191709465558387569",
+            "weight": "192709465558387569",
             "selfBond": "13340000000000000",
-            "delegatedWeight": "178369465558387569",
-            "delegatorCount": 139
+            "delegatedWeight": "179369465558387569",
+            "delegatorCount": 140
           }
         ],
         "selfDeclared": {
@@ -1272,35 +1272,35 @@
             "feePercent": 10,
             "uptimePercent": 99.9881,
             "connected": true,
-            "weight": "199406440162132169",
+            "weight": "199346700162132169",
             "selfBond": "13340000000000000",
-            "delegatedWeight": "186066440162132169",
-            "delegatorCount": 274
+            "delegatedWeight": "186006700162132169",
+            "delegatorCount": 273
           },
           {
             "nodeId": "NodeID-Bo98cjoi5LvF6jXAMHZZLQYutyeGutBQ1",
             "feePercent": 10,
             "uptimePercent": 99.9898,
             "connected": true,
-            "weight": "199818502768326883",
+            "weight": "200884502765592398",
             "selfBond": "13400000000000000",
-            "delegatedWeight": "186418502768326883",
-            "delegatorCount": 444
+            "delegatedWeight": "187484502765592398",
+            "delegatorCount": 446
           },
           {
             "nodeId": "NodeID-J8sGdhcnVY1yVQNEb7w3LUjxkWCnByhw8",
             "feePercent": 10,
             "uptimePercent": 99.9865,
             "connected": true,
-            "weight": "198595692076244987",
+            "weight": "197233189526376155",
             "selfBond": "13340000000000000",
-            "delegatedWeight": "185255692076244987",
-            "delegatorCount": 331
+            "delegatedWeight": "183893189526376155",
+            "delegatorCount": 332
           },
           {
             "nodeId": "NodeID-4VGUXmAD3YHdapbLnJBmuWEQceaRQ1Zyd",
             "feePercent": 20,
-            "uptimePercent": 99.9823,
+            "uptimePercent": 99.9824,
             "connected": true,
             "weight": "272883912458433488",
             "selfBond": "20000000000000000",
@@ -1361,15 +1361,15 @@
             "feePercent": 20,
             "uptimePercent": 99.9908,
             "connected": true,
-            "weight": "63744015758471778",
+            "weight": "65741684495305004",
             "selfBond": "10000000000000000",
-            "delegatedWeight": "53744015758471778",
-            "delegatorCount": 41
+            "delegatedWeight": "55741684495305004",
+            "delegatorCount": 42
           },
           {
             "nodeId": "NodeID-DtwBuXMHKZn2zJd74cSjvwkVjuJTAEs2n",
             "feePercent": 20,
-            "uptimePercent": 99.9594,
+            "uptimePercent": 99.9586,
             "connected": true,
             "weight": "234724579920059835",
             "selfBond": "20000000000000000",
@@ -1440,40 +1440,40 @@
             "feePercent": 20,
             "uptimePercent": 99.9903,
             "connected": true,
-            "weight": "247817190511976891",
+            "weight": "248856321479474506",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "227817190511976891",
-            "delegatorCount": 226
+            "delegatedWeight": "228856321479474506",
+            "delegatorCount": 228
           },
           {
             "nodeId": "NodeID-MKeSBNK4dMPNnvPPxb2xEjbeyyJMc9tfc",
             "feePercent": 20,
-            "uptimePercent": 99.9741,
+            "uptimePercent": 99.9743,
             "connected": true,
-            "weight": "55500484471804938",
+            "weight": "54346484471804938",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "35500484471804938",
-            "delegatorCount": 77
+            "delegatedWeight": "34346484471804938",
+            "delegatorCount": 74
           },
           {
             "nodeId": "NodeID-5oLazJm5PtV8JFb2GpzuCVMZdi1GxkwYP",
             "feePercent": 20,
-            "uptimePercent": 99.9583,
+            "uptimePercent": 99.9584,
             "connected": true,
-            "weight": "196989996816610237",
+            "weight": "199388443490412750",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "176989996816610237",
-            "delegatorCount": 235
+            "delegatedWeight": "179388443490412750",
+            "delegatorCount": 238
           },
           {
             "nodeId": "NodeID-BeE5PDQkbtgbeDsxJMc2diKWyE95HtuHR",
             "feePercent": 20,
-            "uptimePercent": 99.9746,
+            "uptimePercent": 99.9747,
             "connected": true,
-            "weight": "299766000386013287",
+            "weight": "299356659107358338",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "279766000386013287",
-            "delegatorCount": 488
+            "delegatedWeight": "279356659107358338",
+            "delegatorCount": 483
           }
         ],
         "selfDeclared": {
@@ -1575,7 +1575,7 @@
           {
             "nodeId": "NodeID-9jaZDNBCn4AwMzRqFBhxfem2ZZtiArRm2",
             "feePercent": 20,
-            "uptimePercent": 99.8746,
+            "uptimePercent": 99.8797,
             "connected": true,
             "weight": "59999999892406577",
             "selfBond": "4000000000000000",
@@ -1644,7 +1644,7 @@
           {
             "nodeId": "NodeID-AW81N9vGQttoQMMdpqbihU5hEwH793YXj",
             "feePercent": 20,
-            "uptimePercent": 99.8693,
+            "uptimePercent": 99.8697,
             "connected": true,
             "weight": "179487228813780502",
             "selfBond": "12484725000000000",
@@ -1703,7 +1703,7 @@
           {
             "nodeId": "NodeID-8Tp4GLFefnrLzzD7YU6qvEzDRRT1L6Zec",
             "feePercent": 20,
-            "uptimePercent": 99.9916,
+            "uptimePercent": 99.9917,
             "connected": true,
             "weight": "62048084702072974",
             "selfBond": "9364656000000000",
@@ -1713,7 +1713,7 @@
           {
             "nodeId": "NodeID-5QSNDaUU8Poxr84GErxKsX8mfYMYaoCKS",
             "feePercent": 20,
-            "uptimePercent": 99.9453,
+            "uptimePercent": 99.9476,
             "connected": true,
             "weight": "17999999988765535",
             "selfBond": "8000000000000000",
@@ -1772,22 +1772,22 @@
           {
             "nodeId": "NodeID-Lj9wReAAhUQokvp2up5RokYYxkTTPqZRC",
             "feePercent": 20,
-            "uptimePercent": 99.9782,
+            "uptimePercent": 99.9783,
             "connected": true,
-            "weight": "161726057752441131",
+            "weight": "161826057752441131",
             "selfBond": "16000000000000000",
-            "delegatedWeight": "145726057752441131",
-            "delegatorCount": 53
+            "delegatedWeight": "145826057752441131",
+            "delegatorCount": 54
           },
           {
             "nodeId": "NodeID-JacLSXQupkEWp14ewzzer6KHxDFksxb8m",
             "feePercent": 20,
             "uptimePercent": 99.9932,
             "connected": true,
-            "weight": "269909157524247846",
+            "weight": "269859067524247846",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "249909157524247846",
-            "delegatorCount": 63
+            "delegatedWeight": "249859067524247846",
+            "delegatorCount": 62
           }
         ],
         "selfDeclared": {
@@ -1843,15 +1843,15 @@
             "feePercent": 10,
             "uptimePercent": 99.9812,
             "connected": true,
-            "weight": "200740058323403006",
+            "weight": "200688488713009971",
             "selfBond": "13400000000000000",
-            "delegatedWeight": "187340058323403006",
-            "delegatorCount": 146
+            "delegatedWeight": "187288488713009971",
+            "delegatorCount": 145
           },
           {
             "nodeId": "NodeID-7iiWBpS5GSwZHGLqibPxnU388hyXjCKHs",
             "feePercent": 20,
-            "uptimePercent": 99.9576,
+            "uptimePercent": 99.9579,
             "connected": true,
             "weight": "4721999992479250",
             "selfBond": "3100000000000000",
@@ -1863,15 +1863,15 @@
             "feePercent": 10,
             "uptimePercent": 99.993,
             "connected": true,
-            "weight": "199478348990817865",
+            "weight": "199742518986788115",
             "selfBond": "13400000000000000",
-            "delegatedWeight": "186078348990817865",
-            "delegatorCount": 162
+            "delegatedWeight": "186342518986788115",
+            "delegatorCount": 165
           },
           {
             "nodeId": "NodeID-G13CRTzioVH8Yk6agKr1ZjbPuZbgKYQWV",
             "feePercent": 20,
-            "uptimePercent": 99.9878,
+            "uptimePercent": 99.9879,
             "connected": true,
             "weight": "12164787918197372",
             "selfBond": "6000000000000000",
@@ -1930,7 +1930,7 @@
           {
             "nodeId": "NodeID-FERvNWfCH4mjCSoFnjF4YouDBuYZCpfKm",
             "feePercent": 20,
-            "uptimePercent": 99.9652,
+            "uptimePercent": 99.9659,
             "connected": true,
             "weight": "78734999861824620",
             "selfBond": "5249000000000000",
@@ -2068,7 +2068,7 @@
           {
             "nodeId": "NodeID-NwSeDUsvyCdXm7khfkAq6tME56E3EZiyo",
             "feePercent": 20,
-            "uptimePercent": 99.9562,
+            "uptimePercent": 99.9564,
             "connected": true,
             "weight": "39337402000000000",
             "selfBond": "3000000000000000",
@@ -2078,7 +2078,7 @@
           {
             "nodeId": "NodeID-DudLWBpa5iUGvNkbM97KzXeDAWxmkvFVW",
             "feePercent": 20,
-            "uptimePercent": 99.9592,
+            "uptimePercent": 99.9596,
             "connected": true,
             "weight": "50250000000000000",
             "selfBond": "3350000000000000",
@@ -2137,7 +2137,7 @@
           {
             "nodeId": "NodeID-7joNh7X4xsHBSXCpLQig22nSqU6xp41k8",
             "feePercent": 20,
-            "uptimePercent": 99.8637,
+            "uptimePercent": 99.864,
             "connected": true,
             "weight": "38126375299988285",
             "selfBond": "20000000000000000",
@@ -2206,7 +2206,7 @@
           {
             "nodeId": "NodeID-9WF8MvjNhmR45AdNjVfAWp27KKq7KCGpm",
             "feePercent": 20,
-            "uptimePercent": 99.9842,
+            "uptimePercent": 99.9843,
             "connected": true,
             "weight": "33044690535720506",
             "selfBond": "3900000000000000",
@@ -2267,15 +2267,15 @@
             "feePercent": 20,
             "uptimePercent": 99.9931,
             "connected": true,
-            "weight": "175919537058961898",
+            "weight": "176147937040230648",
             "selfBond": "12484800000000000",
-            "delegatedWeight": "163434737058961898",
-            "delegatorCount": 260
+            "delegatedWeight": "163663137040230648",
+            "delegatorCount": 261
           },
           {
             "nodeId": "NodeID-NEBeLpZHjxiSB9fbqDeqsxU529e41hQYE",
             "feePercent": 20,
-            "uptimePercent": 99.9854,
+            "uptimePercent": 99.9855,
             "connected": true,
             "weight": "239093453492471007",
             "selfBond": "16306150000000000",
@@ -2393,7 +2393,7 @@
           {
             "nodeId": "NodeID-9fsCXCFJ7hzgsGK4FVpuNt1FVjJ9ScfVU",
             "feePercent": 20,
-            "uptimePercent": 99.8165,
+            "uptimePercent": 99.8168,
             "connected": true,
             "weight": "241648934340000000",
             "selfBond": "30000000000000000",
@@ -2458,12 +2458,12 @@
           {
             "nodeId": "NodeID-4mKZ7GYeKtdHMxhmHajDh1WVrVx1xWJxJ",
             "feePercent": 20,
-            "uptimePercent": 99.9711,
+            "uptimePercent": 99.9721,
             "connected": true,
-            "weight": "143845584854439206",
+            "weight": "154928892532257973",
             "selfBond": "17500000000000000",
-            "delegatedWeight": "126345584854439206",
-            "delegatorCount": 54
+            "delegatedWeight": "137428892532257973",
+            "delegatorCount": 58
           }
         ],
         "selfDeclared": {
@@ -2519,10 +2519,10 @@
             "feePercent": 20,
             "uptimePercent": 99.9989,
             "connected": true,
-            "weight": "195749486295310000",
+            "weight": "195149486295310000",
             "selfBond": "13050000000000000",
-            "delegatedWeight": "182699486295310000",
-            "delegatorCount": 88
+            "delegatedWeight": "182099486295310000",
+            "delegatorCount": 87
           }
         ],
         "selfDeclared": {
@@ -2576,7 +2576,7 @@
           {
             "nodeId": "NodeID-GoVQ17h7kU1H3pKBZHF3cu2NyTBichnfg",
             "feePercent": 20,
-            "uptimePercent": 99.9236,
+            "uptimePercent": 99.9242,
             "connected": true,
             "weight": "125648838499213564",
             "selfBond": "10252999000000000",
@@ -2586,12 +2586,12 @@
           {
             "nodeId": "NodeID-Mhm29H5a3Xq1jG9UpVoqo5mFXqqL3WpUV",
             "feePercent": 20,
-            "uptimePercent": 99.9605,
+            "uptimePercent": 99.9608,
             "connected": true,
-            "weight": "86483615363310098",
+            "weight": "79483615363310098",
             "selfBond": "9000000950000000",
-            "delegatedWeight": "77483614413310098",
-            "delegatorCount": 28
+            "delegatedWeight": "70483614413310098",
+            "delegatorCount": 27
           }
         ],
         "selfDeclared": {
@@ -2645,7 +2645,7 @@
           {
             "nodeId": "NodeID-Ms5oKoFmzxNYgpAnppbY62GYmQcTQbXhV",
             "feePercent": 20,
-            "uptimePercent": 99.9908,
+            "uptimePercent": 99.9909,
             "connected": true,
             "weight": "67500000000000000",
             "selfBond": "4500000000000000",
@@ -2655,12 +2655,12 @@
           {
             "nodeId": "NodeID-J9tdd552FoPfAZboP3WwWqXvvrJDqkW97",
             "feePercent": 20,
-            "uptimePercent": 99.9788,
+            "uptimePercent": 99.9789,
             "connected": true,
-            "weight": "106758233261099628",
+            "weight": "106653443261099628",
             "selfBond": "7300000000000000",
-            "delegatedWeight": "99458233261099628",
-            "delegatorCount": 52
+            "delegatedWeight": "99353443261099628",
+            "delegatorCount": 51
           }
         ],
         "selfDeclared": {
@@ -2783,7 +2783,7 @@
           {
             "nodeId": "NodeID-PkR4UxQ6MVLQAZ7RmKd93eDmS8BtmYdLG",
             "feePercent": 20,
-            "uptimePercent": 99.9321,
+            "uptimePercent": 99.9324,
             "connected": true,
             "weight": "117845704916657860",
             "selfBond": "14501584380000000",
@@ -2793,7 +2793,7 @@
           {
             "nodeId": "NodeID-A3LxQME97LZCyiY6kAWnZ3SXkwJ82YDM9",
             "feePercent": 20,
-            "uptimePercent": 99.9201,
+            "uptimePercent": 99.9207,
             "connected": true,
             "weight": "19206135565635006",
             "selfBond": "13417950980000000",
@@ -2803,7 +2803,7 @@
           {
             "nodeId": "NodeID-9mdghD2VMj56BXp7zf52o19h9WepVMyUn",
             "feePercent": 20,
-            "uptimePercent": 99.9472,
+            "uptimePercent": 99.9474,
             "connected": true,
             "weight": "225168594489975048",
             "selfBond": "15012568090000000",
@@ -2813,7 +2813,7 @@
           {
             "nodeId": "NodeID-7FSTPU4B1sXzHGXTrGyxqa146yGVJ1PDu",
             "feePercent": 20,
-            "uptimePercent": 99.8916,
+            "uptimePercent": 99.8959,
             "connected": true,
             "weight": "19980267805000000",
             "selfBond": "15376147805000000",
@@ -2872,12 +2872,12 @@
           {
             "nodeId": "NodeID-5V2bQbryZTU4pAe59KNHNBru1BwEfcXqg",
             "feePercent": 20,
-            "uptimePercent": 99.6168,
+            "uptimePercent": 99.6193,
             "connected": true,
-            "weight": "122256067352346073",
+            "weight": "124461569279377761",
             "selfBond": "13333334000000000",
-            "delegatedWeight": "108922733352346073",
-            "delegatorCount": 23
+            "delegatedWeight": "111128235279377761",
+            "delegatorCount": 24
           }
         ],
         "selfDeclared": {
@@ -2933,10 +2933,10 @@
             "feePercent": 20,
             "uptimePercent": 99.998,
             "connected": true,
-            "weight": "110318043415074028",
+            "weight": "105440922415074028",
             "selfBond": "7390000000000000",
-            "delegatedWeight": "102928043415074028",
-            "delegatorCount": 64
+            "delegatedWeight": "98050922415074028",
+            "delegatorCount": 62
           }
         ],
         "selfDeclared": {
@@ -2992,10 +2992,10 @@
             "feePercent": 20,
             "uptimePercent": 99.9898,
             "connected": true,
-            "weight": "276445405986772581",
+            "weight": "276230405986772581",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "256445405986772581",
-            "delegatorCount": 18
+            "delegatedWeight": "256230405986772581",
+            "delegatorCount": 17
           }
         ],
         "selfDeclared": {
@@ -3049,7 +3049,7 @@
           {
             "nodeId": "NodeID-5amxeiA5AKHPPy6v1C7S1YgmkoXQDedtE",
             "feePercent": 20,
-            "uptimePercent": 99.9656,
+            "uptimePercent": 99.9663,
             "connected": true,
             "weight": "121389479995221537",
             "selfBond": "8092632000000000",
@@ -3167,22 +3167,22 @@
           {
             "nodeId": "NodeID-4hyFQEeDqpG9yyEnafTwqQQTTFex32KG2",
             "feePercent": 20,
-            "uptimePercent": 99.9863,
+            "uptimePercent": 99.9864,
             "connected": true,
-            "weight": "79229647612464872",
+            "weight": "76230647612464872",
             "selfBond": "12000000000000000",
-            "delegatedWeight": "67229647612464872",
-            "delegatorCount": 40
+            "delegatedWeight": "64230647612464872",
+            "delegatorCount": 38
           },
           {
             "nodeId": "NodeID-J8Zbi3b3AjTEUmHdE4KSApEU1U36iaeDS",
             "feePercent": 20,
-            "uptimePercent": 99.987,
+            "uptimePercent": 99.9871,
             "connected": true,
-            "weight": "63917060986441654",
+            "weight": "64169060986441654",
             "selfBond": "13333000000000000",
-            "delegatedWeight": "50584060986441654",
-            "delegatorCount": 37
+            "delegatedWeight": "50836060986441654",
+            "delegatorCount": 38
           }
         ],
         "selfDeclared": {
@@ -3236,32 +3236,32 @@
           {
             "nodeId": "NodeID-Jgnf61mFy134gFJNJKtrmBeSganNYANPZ",
             "feePercent": 7.5,
-            "uptimePercent": 99.9284,
+            "uptimePercent": 99.9285,
             "connected": true,
-            "weight": "81182568494763729",
+            "weight": "81237948494763729",
             "selfBond": "5420000000000000",
-            "delegatedWeight": "75762568494763729",
-            "delegatorCount": 344
+            "delegatedWeight": "75817948494763729",
+            "delegatorCount": 345
           },
           {
             "nodeId": "NodeID-LyKs43vshhK1Pr6apWF1sV51m2Q2CAwY",
             "feePercent": 20,
-            "uptimePercent": 99.9596,
+            "uptimePercent": 99.9597,
             "connected": true,
-            "weight": "183391701274456628",
+            "weight": "183470261274456628",
             "selfBond": "12590560000000000",
-            "delegatedWeight": "170801141274456628",
-            "delegatorCount": 33
+            "delegatedWeight": "170879701274456628",
+            "delegatorCount": 34
           },
           {
             "nodeId": "NodeID-6UzFTU6qVKYnTSaC5WbXq1kEYKxxZAjSY",
             "feePercent": 10,
             "uptimePercent": 99.9871,
             "connected": true,
-            "weight": "198922060747582491",
+            "weight": "198862993776035838",
             "selfBond": "13333333000000000",
-            "delegatedWeight": "185588727747582491",
-            "delegatorCount": 254
+            "delegatedWeight": "185529660776035838",
+            "delegatorCount": 253
           }
         ],
         "selfDeclared": {
@@ -3315,7 +3315,7 @@
           {
             "nodeId": "NodeID-ECqqsWu9jpUvZgPyf9yPZZcyWmJjWyN1T",
             "feePercent": 20,
-            "uptimePercent": 99.937,
+            "uptimePercent": 99.9373,
             "connected": true,
             "weight": "217513424856180232",
             "selfBond": "14500895000000000",
@@ -3325,7 +3325,7 @@
           {
             "nodeId": "NodeID-7vz3A92AkLi9YRYTauPgvkdiMmhnuDRzj",
             "feePercent": 20,
-            "uptimePercent": 99.9636,
+            "uptimePercent": 99.9637,
             "connected": true,
             "weight": "294536953156692880",
             "selfBond": "20000000000000000",
@@ -3335,17 +3335,17 @@
           {
             "nodeId": "NodeID-FXL1XNt7FFvenb5wTh7EH4Yg8AivHXqF4",
             "feePercent": 20,
-            "uptimePercent": 99.9748,
+            "uptimePercent": 99.9749,
             "connected": true,
-            "weight": "282861052974410861",
+            "weight": "282378021724413709",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "262861052974410861",
-            "delegatorCount": 18
+            "delegatedWeight": "262378021724413709",
+            "delegatorCount": 15
           },
           {
             "nodeId": "NodeID-Nu9TxjdXxGLzokgz4vT8xNx6DpW1DGsN7",
             "feePercent": 20,
-            "uptimePercent": 99.9272,
+            "uptimePercent": 99.9278,
             "connected": true,
             "weight": "299811827558094355",
             "selfBond": "20500000000000000",
@@ -3463,22 +3463,22 @@
           {
             "nodeId": "NodeID-6aKkPwTjFa3A5SH9H678r48MmNwyKFjQj",
             "feePercent": 20,
-            "uptimePercent": 99.9615,
+            "uptimePercent": 99.9616,
             "connected": true,
-            "weight": "160054182714639604",
+            "weight": "160191672080940650",
             "selfBond": "18000000000000000",
-            "delegatedWeight": "142054182714639604",
-            "delegatorCount": 130
+            "delegatedWeight": "142191672080940650",
+            "delegatorCount": 131
           },
           {
             "nodeId": "NodeID-KWuQ1CaxMUvDRRh7pzgcGMXpv38SFmb3r",
             "feePercent": 20,
-            "uptimePercent": 99.9335,
+            "uptimePercent": 99.934,
             "connected": true,
-            "weight": "162338744668043117",
+            "weight": "161421294668043117",
             "selfBond": "16700000000000000",
-            "delegatedWeight": "145638744668043117",
-            "delegatorCount": 63
+            "delegatedWeight": "144721294668043117",
+            "delegatorCount": 61
           }
         ],
         "selfDeclared": {
@@ -3534,10 +3534,10 @@
             "feePercent": 20,
             "uptimePercent": 99.9946,
             "connected": true,
-            "weight": "192025415252048066",
+            "weight": "191850415252048066",
             "selfBond": "13450000000000000",
-            "delegatedWeight": "178575415252048066",
-            "delegatorCount": 93
+            "delegatedWeight": "178400415252048066",
+            "delegatorCount": 92
           }
         ],
         "selfDeclared": {
@@ -3650,7 +3650,7 @@
           {
             "nodeId": "NodeID-4h6PNpK5oo9pjmE8zKSbm31S2LStg4tyF",
             "feePercent": 20,
-            "uptimePercent": 99.8252,
+            "uptimePercent": 99.826,
             "connected": true,
             "weight": "44999083372379674",
             "selfBond": "3000000000000000",
@@ -3709,7 +3709,7 @@
           {
             "nodeId": "NodeID-4qa2aH7gEksskHU2nYna1mNX37U1yfdAp",
             "feePercent": 20,
-            "uptimePercent": 99.9972,
+            "uptimePercent": 99.9973,
             "connected": true,
             "weight": "67458509156557452",
             "selfBond": "4500000000000000",
@@ -3719,7 +3719,7 @@
           {
             "nodeId": "NodeID-FFDXvxz7zusH2wec4DM5eKPT4gxfJKSDe",
             "feePercent": 20,
-            "uptimePercent": 99.9771,
+            "uptimePercent": 99.9773,
             "connected": true,
             "weight": "14999768057540151",
             "selfBond": "1000000000000000",
@@ -3847,17 +3847,17 @@
           {
             "nodeId": "NodeID-B9o4BTqdc1qkrAn5BxLHL7pimWf9UwBkd",
             "feePercent": 20,
-            "uptimePercent": 99.9669,
+            "uptimePercent": 99.967,
             "connected": true,
-            "weight": "130283539065101737",
+            "weight": "130165586700820537",
             "selfBond": "8750000000000000",
-            "delegatedWeight": "121533539065101737",
-            "delegatorCount": 93
+            "delegatedWeight": "121415586700820537",
+            "delegatorCount": 92
           },
           {
             "nodeId": "NodeID-G7tmLU1k7vzv24kUhNi3KMJuiK8GLYcDq",
             "feePercent": 20,
-            "uptimePercent": 99.9807,
+            "uptimePercent": 99.9809,
             "connected": true,
             "weight": "57331926352940862",
             "selfBond": "8000000000000000",
@@ -3975,7 +3975,7 @@
           {
             "nodeId": "NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM",
             "feePercent": 10,
-            "uptimePercent": 97.4073,
+            "uptimePercent": 97.4099,
             "connected": true,
             "weight": "74999925224197797",
             "selfBond": "5000000000000000",
@@ -4034,12 +4034,12 @@
           {
             "nodeId": "NodeID-J4nyqo44xFUxhAi9gDJXAkYyxP5z2a7UG",
             "feePercent": 20,
-            "uptimePercent": 99.8866,
+            "uptimePercent": 99.8869,
             "connected": true,
-            "weight": "90994790530680719",
+            "weight": "95149082791137397",
             "selfBond": "6750880000000000",
-            "delegatedWeight": "84243910530680719",
-            "delegatorCount": 43
+            "delegatedWeight": "88398202791137397",
+            "delegatorCount": 45
           },
           {
             "nodeId": "NodeID-6WmWUtQ6hKUJ3dAmRD5YHnQtshtBfqVf8",
@@ -4054,7 +4054,7 @@
           {
             "nodeId": "NodeID-BLfM48zeyokRGZCKGhR7PuqH4vosD7SUo",
             "feePercent": 100,
-            "uptimePercent": 99.9754,
+            "uptimePercent": 99.9757,
             "connected": true,
             "weight": "16306866000000000",
             "selfBond": "9000000000000000",
@@ -4113,7 +4113,7 @@
           {
             "nodeId": "NodeID-MN7sJduRdGUs3aWyYUmym2CFVsptzgKcJ",
             "feePercent": 20,
-            "uptimePercent": 99.9677,
+            "uptimePercent": 99.9679,
             "connected": true,
             "weight": "208312750031730514",
             "selfBond": "14000000000000000",
@@ -4231,7 +4231,7 @@
           {
             "nodeId": "NodeID-Nznsv1tqRDam6SB17FW5PAiFVSpkWpMQ6",
             "feePercent": 20,
-            "uptimePercent": 99.7454,
+            "uptimePercent": 99.7459,
             "connected": true,
             "weight": "44885580135435200",
             "selfBond": "3000000000000000",
@@ -4241,7 +4241,7 @@
           {
             "nodeId": "NodeID-BfDUbmZ4SJ8cDp9hcnAu1wjzeDRGsR9QZ",
             "feePercent": 20,
-            "uptimePercent": 99.9192,
+            "uptimePercent": 99.9193,
             "connected": true,
             "weight": "44999999643915336",
             "selfBond": "3000000000000000",
@@ -4300,12 +4300,12 @@
           {
             "nodeId": "NodeID-53Yqr6UiB8KYKj3HFadr27va9zLNkypmc",
             "feePercent": 20,
-            "uptimePercent": 99.5813,
+            "uptimePercent": 99.5861,
             "connected": true,
-            "weight": "51121556415614349",
+            "weight": "51171556415614349",
             "selfBond": "10855000000000000",
-            "delegatedWeight": "40266556415614349",
-            "delegatorCount": 56
+            "delegatedWeight": "40316556415614349",
+            "delegatorCount": 57
           }
         ],
         "selfDeclared": {
@@ -4418,7 +4418,7 @@
           {
             "nodeId": "NodeID-LbGaxB3u2JbUSCk4SKH7yZrFzwFg1guoL",
             "feePercent": 20,
-            "uptimePercent": 99.7291,
+            "uptimePercent": 99.7315,
             "connected": true,
             "weight": "220000000000000000",
             "selfBond": "20000000000000000",
@@ -4428,7 +4428,7 @@
           {
             "nodeId": "NodeID-5akjQVNKt8uEqWGyUoszCrKFWFVSegVN1",
             "feePercent": 20,
-            "uptimePercent": 99.9719,
+            "uptimePercent": 99.9721,
             "connected": true,
             "weight": "220050000000000000",
             "selfBond": "20000000000000000",
@@ -4438,7 +4438,7 @@
           {
             "nodeId": "NodeID-Foimk2gQaUs4DD3K6Jan8x8kSonGxzT9P",
             "feePercent": 20,
-            "uptimePercent": 99.9682,
+            "uptimePercent": 99.9685,
             "connected": true,
             "weight": "220000000000000000",
             "selfBond": "20000000000000000",
@@ -4448,7 +4448,7 @@
           {
             "nodeId": "NodeID-97tdK5LmgQHcrud4n7BjserKwiDa2QPFY",
             "feePercent": 20,
-            "uptimePercent": 99.9554,
+            "uptimePercent": 99.9557,
             "connected": true,
             "weight": "220400000000000000",
             "selfBond": "20000000000000000",
@@ -4509,20 +4509,20 @@
             "feePercent": 20,
             "uptimePercent": 99.9946,
             "connected": true,
-            "weight": "74803161611289450",
+            "weight": "74586361617510585",
             "selfBond": "5000000000000000",
-            "delegatedWeight": "69803161611289450",
-            "delegatorCount": 83
+            "delegatedWeight": "69586361617510585",
+            "delegatorCount": 81
           },
           {
             "nodeId": "NodeID-BrxkEdpK8FvkL79H1hNkv1bbu6T7fhxAd",
             "feePercent": 20,
-            "uptimePercent": 99.9898,
+            "uptimePercent": 99.9899,
             "connected": true,
-            "weight": "57704586268472483",
+            "weight": "58804586237779924",
             "selfBond": "4200000000000000",
-            "delegatedWeight": "53504586268472483",
-            "delegatorCount": 54
+            "delegatedWeight": "54604586237779924",
+            "delegatorCount": 55
           }
         ],
         "selfDeclared": {
@@ -4635,7 +4635,7 @@
           {
             "nodeId": "NodeID-4YtvwPgc578pqKhHoYtP4VTKVejXg7JBF",
             "feePercent": 20,
-            "uptimePercent": 99.9858,
+            "uptimePercent": 99.9859,
             "connected": true,
             "weight": "160784954160974399",
             "selfBond": "10720000000000000",
@@ -4694,12 +4694,12 @@
           {
             "nodeId": "NodeID-8GJeqFWmeVBnDHtnGyuW2ZWcwazrvgyn9",
             "feePercent": 20,
-            "uptimePercent": 99.9707,
+            "uptimePercent": 99.971,
             "connected": true,
-            "weight": "35356625130435455",
+            "weight": "35294125140435455",
             "selfBond": "3000000000000000",
-            "delegatedWeight": "32356625130435455",
-            "delegatorCount": 32
+            "delegatedWeight": "32294125140435455",
+            "delegatorCount": 31
           }
         ],
         "selfDeclared": {
@@ -4753,12 +4753,12 @@
           {
             "nodeId": "NodeID-4zWvBNmsbaS9UKQf6wcWgWGWRfitcGAuV",
             "feePercent": 10,
-            "uptimePercent": 99.9305,
+            "uptimePercent": 99.9306,
             "connected": true,
-            "weight": "224505078694609296",
+            "weight": "224626548802103121",
             "selfBond": "14999990000000000",
-            "delegatedWeight": "209505088694609296",
-            "delegatorCount": 99
+            "delegatedWeight": "209626558802103121",
+            "delegatorCount": 100
           },
           {
             "nodeId": "NodeID-5JkXthgpWVDq6utrtV1YVG7aspsHjhezM",
@@ -4988,12 +4988,12 @@
           {
             "nodeId": "NodeID-5tHXeYMb1oY5GcWjXEcTt9CHbq5GBgCjn",
             "feePercent": 20,
-            "uptimePercent": 99.971,
+            "uptimePercent": 99.9711,
             "connected": true,
-            "weight": "149187329848594989",
+            "weight": "149476816060154078",
             "selfBond": "10330400000000000",
-            "delegatedWeight": "138856929848594989",
-            "delegatorCount": 96
+            "delegatedWeight": "139146416060154078",
+            "delegatorCount": 98
           }
         ],
         "selfDeclared": {
@@ -5047,7 +5047,7 @@
           {
             "nodeId": "NodeID-ZPP3u3NyjAbTeGUzgjgTLwiuwuojzAeG",
             "feePercent": 20,
-            "uptimePercent": 99.9652,
+            "uptimePercent": 99.9653,
             "connected": true,
             "weight": "200912370000000000",
             "selfBond": "13400000000000000",
@@ -5057,17 +5057,17 @@
           {
             "nodeId": "NodeID-78MUvGDAGt5bJWKgxBbayhoq9cuYgw8rz",
             "feePercent": 20,
-            "uptimePercent": 99.9478,
+            "uptimePercent": 99.948,
             "connected": true,
-            "weight": "186909086521916601",
+            "weight": "185709086523991351",
             "selfBond": "13400000000000000",
-            "delegatedWeight": "173509086521916601",
-            "delegatorCount": 11
+            "delegatedWeight": "172309086523991351",
+            "delegatorCount": 10
           },
           {
             "nodeId": "NodeID-7ady1Dgt1oZwpjQk9BpZaNA5d8LLjDbLi",
             "feePercent": 20,
-            "uptimePercent": 99.9665,
+            "uptimePercent": 99.9669,
             "connected": true,
             "weight": "26711081386052691",
             "selfBond": "13360000000000000",
@@ -5077,7 +5077,7 @@
           {
             "nodeId": "NodeID-t3mLmFZJLYdPc4pBxunh585ahrHTAezm",
             "feePercent": 20,
-            "uptimePercent": 99.9743,
+            "uptimePercent": 99.9747,
             "connected": true,
             "weight": "122657689618003020",
             "selfBond": "8239800000000000",
@@ -5136,7 +5136,7 @@
           {
             "nodeId": "NodeID-JFiAG1SiqUFh3EnkY8oXcXUg8RuT2guZp",
             "feePercent": 20,
-            "uptimePercent": 99.7101,
+            "uptimePercent": 99.712,
             "connected": true,
             "weight": "113536529795339153",
             "selfBond": "8000000000000000",
@@ -5195,7 +5195,7 @@
           {
             "nodeId": "NodeID-GGnTyHtMF7b8CELtUgFGTEHjEcjNF7RZ",
             "feePercent": 20,
-            "uptimePercent": 95.8327,
+            "uptimePercent": 95.8409,
             "connected": true,
             "weight": "299820053567936480",
             "selfBond": "20000000000000000",
@@ -5205,7 +5205,7 @@
           {
             "nodeId": "NodeID-K9g6YJEhWiN2TF1RsFTA8SEXFAJWvikhu",
             "feePercent": 20,
-            "uptimePercent": 98.8568,
+            "uptimePercent": 98.8605,
             "connected": true,
             "weight": "149999955000000000",
             "selfBond": "10000000000000000",
@@ -5215,7 +5215,7 @@
           {
             "nodeId": "NodeID-KH2o8xGFLYtCwseWgRbpDAf1n4zAcMNfN",
             "feePercent": 20,
-            "uptimePercent": 92.5395,
+            "uptimePercent": 92.5775,
             "connected": true,
             "weight": "299999760000000000",
             "selfBond": "20000000000000000",
@@ -5225,7 +5225,7 @@
           {
             "nodeId": "NodeID-Q3WJQcoixGGKnFs41B18rnJB9PS54M5oF",
             "feePercent": 20,
-            "uptimePercent": 98.546,
+            "uptimePercent": 98.5975,
             "connected": true,
             "weight": "102000000000000000",
             "selfBond": "10000000000000000",
@@ -5332,7 +5332,7 @@
           {
             "nodeId": "NodeID-4e5tHaeoLvpXjtY5uMXtuYJgEWZ2JiC4D",
             "feePercent": 20,
-            "uptimePercent": 99.967,
+            "uptimePercent": 99.9671,
             "connected": true,
             "weight": "74989982661300523",
             "selfBond": "5000000000000000",
@@ -5391,7 +5391,7 @@
           {
             "nodeId": "NodeID-JGAJGcDbg1kqnfwCpDiJ5VeNGkSDRxGra",
             "feePercent": 20,
-            "uptimePercent": 99.9888,
+            "uptimePercent": 99.9889,
             "connected": true,
             "weight": "100731899185797838",
             "selfBond": "6715460000000000",
@@ -5401,12 +5401,12 @@
           {
             "nodeId": "NodeID-KDzgUwGve1qisM4BM7VSmrJXK5UT9yB31",
             "feePercent": 20,
-            "uptimePercent": 99.9884,
+            "uptimePercent": 99.9885,
             "connected": true,
-            "weight": "101101370000000000",
+            "weight": "97116363450689363",
             "selfBond": "6746758000000000",
-            "delegatedWeight": "94354612000000000",
-            "delegatorCount": 38
+            "delegatedWeight": "90369605450689363",
+            "delegatorCount": 36
           }
         ],
         "selfDeclared": {
@@ -5460,11 +5460,11 @@
           {
             "nodeId": "NodeID-MWNqxgXd8itY143jaNyq8aMYTeV1RXJgS",
             "feePercent": 10,
-            "uptimePercent": 99.9895,
+            "uptimePercent": 99.9896,
             "connected": true,
-            "weight": "299105008519831818",
+            "weight": "298540438563799197",
             "selfBond": "25000000000000000",
-            "delegatedWeight": "274105008519831818",
+            "delegatedWeight": "273540438563799197",
             "delegatorCount": 376
           }
         ],
@@ -5584,7 +5584,7 @@
           {
             "nodeId": "NodeID-8dNfgpspPNDrZD2ksKCRJoGe4Xqe6qVtz",
             "feePercent": 20,
-            "uptimePercent": 99.9888,
+            "uptimePercent": 99.9889,
             "connected": true,
             "weight": "112481765729661079",
             "selfBond": "7500000000000000",
@@ -5643,7 +5643,7 @@
           {
             "nodeId": "NodeID-Eg7CFfbcyZTwsMXDQnpdKx3tHRbAoCmfv",
             "feePercent": 20,
-            "uptimePercent": 99.9698,
+            "uptimePercent": 99.97,
             "connected": true,
             "weight": "193221443510326123",
             "selfBond": "15000000000000000",
@@ -5712,7 +5712,7 @@
           {
             "nodeId": "NodeID-7aU2dDeBVu4btx4wbt44ACqyJeQRjCZMi",
             "feePercent": 100,
-            "uptimePercent": 99.9546,
+            "uptimePercent": 99.9547,
             "connected": true,
             "weight": "202308537144888587",
             "selfBond": "13500000000000000",
@@ -5722,7 +5722,7 @@
           {
             "nodeId": "NodeID-JLAi1KM18TocQu9zvmSw6wND4hEvgkER6",
             "feePercent": 100,
-            "uptimePercent": 99.8616,
+            "uptimePercent": 99.8624,
             "connected": true,
             "weight": "300000000000000000",
             "selfBond": "50000000000000000",
@@ -5732,7 +5732,7 @@
           {
             "nodeId": "NodeID-KywEC9cXm8P4KezUkovM5oA1rLTTFDe6e",
             "feePercent": 100,
-            "uptimePercent": 99.9349,
+            "uptimePercent": 99.935,
             "connected": true,
             "weight": "202289923973547402",
             "selfBond": "13500000000000000",
@@ -5791,7 +5791,7 @@
           {
             "nodeId": "NodeID-3RJrjDMzeZQVDyHDjZ6u1X3Y3WCKY5nbb",
             "feePercent": 20,
-            "uptimePercent": 99.9616,
+            "uptimePercent": 99.9617,
             "connected": true,
             "weight": "298249361750822336",
             "selfBond": "20000000000000000",
@@ -5811,7 +5811,7 @@
           {
             "nodeId": "NodeID-K4iQCzQ6VSYUchEFNBSvQwhWaunb7sZe5",
             "feePercent": 20,
-            "uptimePercent": 99.979,
+            "uptimePercent": 99.9791,
             "connected": true,
             "weight": "274489437846783477",
             "selfBond": "20000000000000000",
@@ -5928,12 +5928,12 @@
           {
             "nodeId": "NodeID-2a7BPY7UeJv2njMuyUHfBSTeQCYZj6bwV",
             "feePercent": 20,
-            "uptimePercent": 99.8265,
+            "uptimePercent": 99.827,
             "connected": true,
-            "weight": "200302496240624517",
+            "weight": "195302496240624517",
             "selfBond": "14810000000000000",
-            "delegatedWeight": "185492496240624517",
-            "delegatorCount": 67
+            "delegatedWeight": "180492496240624517",
+            "delegatorCount": 66
           },
           {
             "nodeId": "NodeID-2miZhA7JAnyf9s5rYzDeNciwg4448LKsP",
@@ -6007,7 +6007,7 @@
           {
             "nodeId": "NodeID-Dbh8RabyVE7hWiBFjKwsU8qhLGu92CpEj",
             "feePercent": 20,
-            "uptimePercent": 99.9587,
+            "uptimePercent": 99.9589,
             "connected": true,
             "weight": "39112581599014295",
             "selfBond": "4172705000000000",
@@ -6125,11 +6125,11 @@
           {
             "nodeId": "NodeID-VpU9ehka7wy9C3KBjajfTop1vgkyXtzR",
             "feePercent": 20,
-            "uptimePercent": 99.9811,
+            "uptimePercent": 99.9812,
             "connected": true,
-            "weight": "187687164533460815",
+            "weight": "177657164540360700",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "167687164533460815",
+            "delegatedWeight": "157657164540360700",
             "delegatorCount": 77
           },
           {
@@ -6137,29 +6137,29 @@
             "feePercent": 12.5,
             "uptimePercent": 99.9919,
             "connected": true,
-            "weight": "48017538990676311",
+            "weight": "48265544230676311",
             "selfBond": "3230000000000000",
-            "delegatedWeight": "44787538990676311",
-            "delegatorCount": 144
+            "delegatedWeight": "45035544230676311",
+            "delegatorCount": 146
           },
           {
             "nodeId": "NodeID-9BUEHTS9efRkLwiirEf9x7oQ6kZZBBsWZ",
             "feePercent": 20,
             "uptimePercent": 99.9848,
             "connected": true,
-            "weight": "89833810058580731",
+            "weight": "89356460078819530",
             "selfBond": "6000000000000000",
-            "delegatedWeight": "83833810058580731",
-            "delegatorCount": 55
+            "delegatedWeight": "83356460078819530",
+            "delegatorCount": 54
           },
           {
             "nodeId": "NodeID-Mvr4Mv2qL4xgHsuaASvRyDQD4JsgrohgZ",
             "feePercent": 20,
             "uptimePercent": 99.9753,
             "connected": true,
-            "weight": "259093800804893778",
+            "weight": "261043520788459278",
             "selfBond": "20700000000000000",
-            "delegatedWeight": "238393800804893778",
+            "delegatedWeight": "240343520788459278",
             "delegatorCount": 197
           }
         ],
@@ -6342,8 +6342,8 @@
           {
             "nodeId": "NodeID-PvoESzorptfvdheBzTN273YuMatKuJgVn",
             "feePercent": 20,
-            "uptimePercent": 71.2205,
-            "connected": true,
+            "uptimePercent": 71.3237,
+            "connected": false,
             "weight": "159558271460000000",
             "selfBond": "12975000000000000",
             "delegatedWeight": "146583271460000000",
@@ -6352,7 +6352,7 @@
           {
             "nodeId": "NodeID-DwsTFgCHxtg1FB7Uo7b9CVyVY9g2JRvTj",
             "feePercent": 20,
-            "uptimePercent": 96.8907,
+            "uptimePercent": 96.9028,
             "connected": true,
             "weight": "160557171060000000",
             "selfBond": "12975000000000000",
@@ -6362,7 +6362,7 @@
           {
             "nodeId": "NodeID-Dgxq3z2yWZK9KmSr3DtwU7iTCcp3TaQXc",
             "feePercent": 20,
-            "uptimePercent": 98.4287,
+            "uptimePercent": 98.3607,
             "connected": true,
             "weight": "13225000000000000",
             "selfBond": "12975000000000000",
@@ -6372,7 +6372,7 @@
           {
             "nodeId": "NodeID-EFrkDEDR5e1BKWZBxsf3ucrhX9SFs16Cd",
             "feePercent": 20,
-            "uptimePercent": 98.386,
+            "uptimePercent": 98.3739,
             "connected": true,
             "weight": "13274800000000000",
             "selfBond": "12975000000000000",
@@ -6500,7 +6500,7 @@
           {
             "nodeId": "NodeID-436aEkcwxBo9Z5Ud9Rr7mWEgHnjDu78NR",
             "feePercent": 20,
-            "uptimePercent": 99.5542,
+            "uptimePercent": 99.5563,
             "connected": true,
             "weight": "29999999992326000",
             "selfBond": "20000000000000000",
@@ -6510,7 +6510,7 @@
           {
             "nodeId": "NodeID-LwpTuHwv3BdGhT1y7RcPY1t4rx494uExo",
             "feePercent": 20,
-            "uptimePercent": 97.6646,
+            "uptimePercent": 97.7252,
             "connected": true,
             "weight": "249999999892354510",
             "selfBond": "20000000000000000",
@@ -6520,7 +6520,7 @@
           {
             "nodeId": "NodeID-QK6w1Ryp8kfgPBYSyNgHbRTjEhYfLkyBE",
             "feePercent": 20,
-            "uptimePercent": 98.1552,
+            "uptimePercent": 98.1916,
             "connected": true,
             "weight": "249996901689302919",
             "selfBond": "20000000000000000",
@@ -6530,7 +6530,7 @@
           {
             "nodeId": "NodeID-C3cwgDrgNHRCpqd7GGBZ6qhcBFNmKh3a3",
             "feePercent": 20,
-            "uptimePercent": 97.1219,
+            "uptimePercent": 97.2153,
             "connected": true,
             "weight": "249999999892416029",
             "selfBond": "20000000000000000",
@@ -6589,12 +6589,12 @@
           {
             "nodeId": "NodeID-EBcyABp9i2wEgZbhiwnyLaqBwFFTdZXyd",
             "feePercent": 20,
-            "uptimePercent": 99.2005,
+            "uptimePercent": 99.2036,
             "connected": true,
-            "weight": "67707026552439248",
+            "weight": "67481176555556047",
             "selfBond": "10000000000000000",
-            "delegatedWeight": "57707026552439248",
-            "delegatorCount": 80
+            "delegatedWeight": "57481176555556047",
+            "delegatorCount": 79
           }
         ],
         "selfDeclared": {
@@ -6648,7 +6648,7 @@
           {
             "nodeId": "NodeID-FFdDVS1oHz6VaFweiBSSf4uaHrWEH5sbn",
             "feePercent": 20,
-            "uptimePercent": 99.9803,
+            "uptimePercent": 99.9817,
             "connected": true,
             "weight": "5000000000000000",
             "selfBond": "5000000000000000",
@@ -6717,7 +6717,7 @@
           {
             "nodeId": "NodeID-4FUZ69HaskWngaUyU9nFmEkPXAM1zx4yG",
             "feePercent": 10,
-            "uptimePercent": 99.7883,
+            "uptimePercent": 99.7886,
             "connected": true,
             "weight": "49999890122620807",
             "selfBond": "3333333330000000",
@@ -6727,7 +6727,7 @@
           {
             "nodeId": "NodeID-P4vXckSMDUNvfCm1eDhEgUFsyawwneQuR",
             "feePercent": 10,
-            "uptimePercent": 99.7701,
+            "uptimePercent": 99.7704,
             "connected": true,
             "weight": "33333332873759322",
             "selfBond": "2222222220000000",
@@ -6796,7 +6796,7 @@
           {
             "nodeId": "NodeID-2q436GJKA5faTceNaAbu7CYxftv3K8fS4",
             "feePercent": 20,
-            "uptimePercent": 99.8784,
+            "uptimePercent": 99.8819,
             "connected": true,
             "weight": "112500000000000000",
             "selfBond": "7500000000000000",
@@ -6806,7 +6806,7 @@
           {
             "nodeId": "NodeID-EGuZpWWQEmBYcx9atH41LuHy8h4KxxME",
             "feePercent": 20,
-            "uptimePercent": 99.7785,
+            "uptimePercent": 99.7791,
             "connected": true,
             "weight": "64961424484690572",
             "selfBond": "4500000000000000",
@@ -6924,7 +6924,7 @@
           {
             "nodeId": "NodeID-PkNmRmrsQ9Grj98XNHrsK13YCMF44p3EQ",
             "feePercent": 20,
-            "uptimePercent": 99.8584,
+            "uptimePercent": 99.8597,
             "connected": true,
             "weight": "45000000000000000",
             "selfBond": "3000000000000000",
@@ -7113,9 +7113,9 @@
             "feePercent": 20,
             "uptimePercent": 99.9818,
             "connected": true,
-            "weight": "59999985000000000",
+            "weight": "59959825000000000",
             "selfBond": "3999999000000000",
-            "delegatedWeight": "55999986000000000",
+            "delegatedWeight": "55959826000000000",
             "delegatorCount": 102
           }
         ],
@@ -7229,17 +7229,17 @@
           {
             "nodeId": "NodeID-F297gLgRxBndijAYvvvBGtQTwYCrScMQT",
             "feePercent": 20,
-            "uptimePercent": 97.9606,
+            "uptimePercent": 97.9624,
             "connected": true,
-            "weight": "77072771811051597",
+            "weight": "73530671811051597",
             "selfBond": "7761500000000000",
-            "delegatedWeight": "69311271811051597",
-            "delegatorCount": 62
+            "delegatedWeight": "65769171811051597",
+            "delegatorCount": 61
           },
           {
             "nodeId": "NodeID-2xbUrUGcj9HuntjA4YPHQFWiMuQz428SL",
             "feePercent": 20,
-            "uptimePercent": 98.8218,
+            "uptimePercent": 98.8236,
             "connected": true,
             "weight": "7355312978962115",
             "selfBond": "3083000000000000",
@@ -7249,7 +7249,7 @@
           {
             "nodeId": "NodeID-NV7ZpcJvqzmvvT4PaeHWbTELWKFT2Jqxw",
             "feePercent": 20,
-            "uptimePercent": 99.385,
+            "uptimePercent": 99.386,
             "connected": true,
             "weight": "29937919405756733",
             "selfBond": "3156500000000000",
@@ -7308,12 +7308,12 @@
           {
             "nodeId": "NodeID-Cg8PLmdZ9JmEtUBCZhq2jt2JDS5gDaSsQ",
             "feePercent": 20,
-            "uptimePercent": 99.8573,
+            "uptimePercent": 99.8577,
             "connected": true,
-            "weight": "144955038401506904",
+            "weight": "141969709401506904",
             "selfBond": "16000000000000000",
-            "delegatedWeight": "128955038401506904",
-            "delegatorCount": 42
+            "delegatedWeight": "125969709401506904",
+            "delegatorCount": 41
           }
         ],
         "selfDeclared": {
@@ -7426,7 +7426,7 @@
           {
             "nodeId": "NodeID-JF4XWnC9PjZVXQuqLcpQvxztdMez3CpkR",
             "feePercent": 20,
-            "uptimePercent": 95.2677,
+            "uptimePercent": 95.3014,
             "connected": true,
             "weight": "44525365828539905",
             "selfBond": "3000000000000000",
@@ -7495,11 +7495,11 @@
           {
             "nodeId": "NodeID-7LN3mPba5goaud9iT8tMJYafTuoCSDZxx",
             "feePercent": 20,
-            "uptimePercent": 98.4702,
+            "uptimePercent": 98.4747,
             "connected": true,
-            "weight": "112501499890712160",
+            "weight": "111794499890712160",
             "selfBond": "7500100000000000",
-            "delegatedWeight": "105001399890712160",
+            "delegatedWeight": "104294399890712160",
             "delegatorCount": 39
           }
         ],
@@ -7554,17 +7554,17 @@
           {
             "nodeId": "NodeID-98RaC6gbJMhin1NXsBFUoicEqiF7VKWbL",
             "feePercent": 15,
-            "uptimePercent": 98.8679,
+            "uptimePercent": 98.8689,
             "connected": true,
-            "weight": "200083216319501080",
+            "weight": "198544904463979703",
             "selfBond": "13350000000000000",
-            "delegatedWeight": "186733216319501080",
-            "delegatorCount": 183
+            "delegatedWeight": "185194904463979703",
+            "delegatorCount": 182
           },
           {
             "nodeId": "NodeID-HocHt7RWAxksQj94zEJJ6He7gH2mRnzs1",
             "feePercent": 20,
-            "uptimePercent": 99.9282,
+            "uptimePercent": 99.9284,
             "connected": true,
             "weight": "156407380865442115",
             "selfBond": "14339960000000000",
@@ -7623,12 +7623,12 @@
           {
             "nodeId": "NodeID-Ckyh9cpfkkXSo5PYNNFactcrKkY2XhkXR",
             "feePercent": 20,
-            "uptimePercent": 99.9795,
+            "uptimePercent": 99.9798,
             "connected": true,
-            "weight": "14698586790940608",
+            "weight": "14067066880940608",
             "selfBond": "1000000000000000",
-            "delegatedWeight": "13698586790940608",
-            "delegatorCount": 16
+            "delegatedWeight": "13067066880940608",
+            "delegatorCount": 15
           }
         ],
         "selfDeclared": {
@@ -7692,7 +7692,7 @@
           {
             "nodeId": "NodeID-B7FoyLiwCjtCd1fN8TtD5BUxVVQmxczhr",
             "feePercent": 20,
-            "uptimePercent": 99.989,
+            "uptimePercent": 99.9891,
             "connected": true,
             "weight": "15000000000000000",
             "selfBond": "1000000000000000",
@@ -7763,10 +7763,10 @@
             "feePercent": 20,
             "uptimePercent": 99.9968,
             "connected": true,
-            "weight": "204365444790211035",
+            "weight": "204457814304904900",
             "selfBond": "20000000000000000",
-            "delegatedWeight": "184365444790211035",
-            "delegatorCount": 43
+            "delegatedWeight": "184457814304904900",
+            "delegatorCount": 44
           },
           {
             "nodeId": "NodeID-8qMWVar3hLdLSSgbTV57brpqUNjJuU2H8",
@@ -7832,10 +7832,10 @@
             "feePercent": 20,
             "uptimePercent": 99.993,
             "connected": true,
-            "weight": "137736750021737661",
+            "weight": "138326253001965411",
             "selfBond": "11000000000000000",
-            "delegatedWeight": "126736750021737661",
-            "delegatorCount": 57
+            "delegatedWeight": "127326253001965411",
+            "delegatorCount": 59
           }
         ],
         "selfDeclared": {
@@ -7889,7 +7889,7 @@
           {
             "nodeId": "NodeID-DsauN2ztCZWaVwcnf3REjj2Uqas7Gfdz6",
             "feePercent": 20,
-            "uptimePercent": 50.7556,
+            "uptimePercent": 50.6716,
             "connected": false,
             "weight": "1000000000000000",
             "selfBond": "1000000000000000",
@@ -7948,12 +7948,12 @@
           {
             "nodeId": "NodeID-NbTToANYcdsreLC5PBcE9gsMBpBY7N7s1",
             "feePercent": 20,
-            "uptimePercent": 99.9853,
+            "uptimePercent": 99.9854,
             "connected": true,
-            "weight": "24674388231749575",
+            "weight": "24364028234858075",
             "selfBond": "6750000000000000",
-            "delegatedWeight": "17924388231749575",
-            "delegatorCount": 11
+            "delegatedWeight": "17614028234858075",
+            "delegatorCount": 10
           }
         ],
         "selfDeclared": {
@@ -8066,12 +8066,12 @@
           {
             "nodeId": "NodeID-B6sAUBEYn2fvHMeUnsUkh1yNrvTzKu8gZ",
             "feePercent": 20,
-            "uptimePercent": 99.6575,
+            "uptimePercent": 99.6669,
             "connected": true,
-            "weight": "35622894467312122",
+            "weight": "50328501347093445",
             "selfBond": "8500000000000000",
-            "delegatedWeight": "27122894467312122",
-            "delegatorCount": 18
+            "delegatedWeight": "41828501347093445",
+            "delegatorCount": 27
           },
           {
             "nodeId": "NodeID-HGNPxSh8dZqCNCmHfMMNWYC8CNQiUwDWK",
