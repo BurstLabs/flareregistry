@@ -27,6 +27,8 @@ export interface VotingRecordRow {
   outcome: "open" | "pending" | "accepted" | "closed";
   inFavour: boolean | null;
   hoursIn: number | null;
+  countsForRemoval: boolean;
+  noQuorum: boolean;
 }
 
 export interface VotingRecordView {
@@ -47,6 +49,8 @@ export function MgVotingRecord({ record }: { record: VotingRecordView }) {
 
   // Oldest first for the strip; the rows below stay newest first.
   const chrono = [...record.rows].reverse();
+  const isDecided = (r: VotingRecordRow) => r.outcome !== "open" && r.outcome !== "pending";
+  const anyFaded = record.rows.some((r) => isDecided(r) && !r.countsForRemoval);
 
   return (
     <div className="mt-3 border-t border-themed pt-3">
@@ -58,8 +62,12 @@ export function MgVotingRecord({ record }: { record: VotingRecordView }) {
         {chrono.map((r) => (
           <span
             key={r.key}
-            title={`${r.voteEndAt.slice(0, 10)} ${r.name ?? r.id}`}
+            title={`${r.voteEndAt.slice(0, 10)} ${r.name ?? r.id}${
+              isDecided(r) && !r.countsForRemoval ? ` (${t("mg.record.notCounted")})` : ""
+            }`}
             className={`h-3 w-[6px] rounded-[1px] ${
+              isDecided(r) && !r.countsForRemoval ? "opacity-40" : ""
+            } ${
               r.inFavour === null
                 ? "bg-black/10 dark:bg-white/10"
                 : r.inFavour
@@ -69,6 +77,8 @@ export function MgVotingRecord({ record }: { record: VotingRecordView }) {
           />
         ))}
       </div>
+
+      {anyFaded && <p className="mt-1.5 text-[11px] text-faint">{t("mg.record.fadedNote")}</p>}
 
       <button
         type="button"
@@ -95,6 +105,11 @@ export function MgVotingRecord({ record }: { record: VotingRecordView }) {
               >
                 {r.name ?? t("prop.untitled", { id: r.id })}
               </a>
+              {r.noQuorum && (
+                <span className="shrink-0 rounded bg-black/10 px-1.5 py-0.5 text-[10px] font-medium text-muted dark:bg-white/10">
+                  {t("prop.outcome.noQuorum")}
+                </span>
+              )}
               {r.hoursIn !== null && (
                 <span className="shrink-0 tabular-nums text-[11px] text-faint">
                   {t("prop.roster.at", { hours: r.hoursIn.toFixed(1) })}

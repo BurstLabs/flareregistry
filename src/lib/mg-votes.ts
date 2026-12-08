@@ -27,7 +27,7 @@
 
 import { getAddress, decodeAbiParameters, createPublicClient, http, type Address } from "viem";
 import { prisma } from "@/lib/db";
-import { fetchMgProposals, outcomeOf, type MgProposalView } from "./mg-proposals";
+import { deriveOutcome, fetchMgProposals, outcomeOf, type MgProposalView } from "./mg-proposals";
 import { isProtectedMember } from "./protected-members";
 
 const EXPLORER_API = process.env.FLARE_EXPLORER_API ?? "https://flare-explorer.flare.network/api";
@@ -576,6 +576,9 @@ export async function fetchRemovableMemberViews(): Promise<RemovableMemberView[]
 // attendance or absence.
 
 
+/** The current PollingManagementGroup; only its decided, quorate proposals count for removal. */
+const CURRENT_MG = "0x1e91a59aac440d7eca5ebf58d85903cdb0021812";
+
 export interface VotingRecordRow {
   /** `${contract}:${id}`, which is also the fragment /proposals uses. */
   key: string;
@@ -589,6 +592,10 @@ export interface VotingRecordRow {
   inFavour: boolean | null;
   /** Hours after the window opened, when the vote was cast. */
   hoursIn: number | null;
+  /** True when removeMember counts this proposal: current contract, decided, quorum met. */
+  countsForRemoval: boolean;
+  /** Decided on the current contract with quorum known to be missed. */
+  noQuorum: boolean;
 }
 
 export interface VotingRecord {
@@ -621,6 +628,25 @@ export async function fetchVotingRecord(addresses: string[]): Promise<VotingReco
     const inRoster = part.roster?.eligible.some((a) => mine.has(a)) ?? false;
     if (!inRoster && !vote) continue;
     const startMs = new Date(p.voteStartAt).getTime();
+    const outcome = outcomeOf(p, now);
+    const decided = outcome !== "open" && outcome !== "pending";
+    const onCurrent = p.contract.toLowerCase() === CURRENT_MG;
+    // Quorum is measured on the creation snapshot, as /proposals does. With no snapshot it is
+    // unknown, which counts as counting; no label is invented.
+    const r = part.roster;
+    let quorumOk = true;
+    if (r) {
+      const v = deriveOutcome(
+        {
+          ...p,
+          votesFor: Math.max(p.votesFor, part.votes.filter((x) => x.inFavour).length),
+          votesAgainst: Math.max(p.votesAgainst, part.votes.filter((x) => !x.inFavour).length),
+        },
+        0, now, r.thresholdBips, r.majorityBips,
+        { eligible: r.eligible.length, thresholdBips: r.thresholdBips, majorityBips: r.majorityBips },
+      );
+      quorumOk = v.quorumMet;
+    }
     rows.push({
       key: participationKey(p.contract, p.id),
       contract: p.contract,
@@ -628,9 +654,11 @@ export async function fetchVotingRecord(addresses: string[]): Promise<VotingReco
       name: p.name,
       voteStartAt: p.voteStartAt,
       voteEndAt: p.voteEndAt,
-      outcome: outcomeOf(p, now),
+      outcome,
       inFavour: vote ? vote.inFavour : null,
       hoursIn: vote ? Math.max(0, (vote.at * 1000 - startMs) / 3_600_000) : null,
+      countsForRemoval: onCurrent && decided && quorumOk,
+      noQuorum: onCurrent && decided && !quorumOk,
     });
   }
   rows.sort((a, b) => b.voteEndAt.localeCompare(a.voteEndAt));
