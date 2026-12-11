@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-11T20:47:02.609Z",
+  "timestamp": "2026-12-11T21:47:02.485Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -4668,7 +4668,7 @@
       "url": "https://human589.world",
       "address": "0x881884043958dB769b96de874a6d72e67B5a954c",
       "logoURI": "https://raw.githubusercontent.com/BurstLabs/flareregistry/main/assets/0x881884043958dB769b96de874a6d72e67B5a954c.png",
-      "listed": false,
+      "listed": true,
       "flareregistry": {
         "verified": false,
         "registered": true,
@@ -4715,7 +4715,7 @@
           "revokeAfterEpochs": 17
         },
         "logoHash": "356d738e4ad6e49109cc4488bfabc1f89e836d1f991a5d52724c671efc28cf7f",
-        "status": "held",
+        "status": "listed",
         "updatedAt": null,
         "attestedAt": null
       }
@@ -5415,10 +5415,10 @@
           "singleEntity": null
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:20.175Z",
-          "lastSubmittedEpoch": 455,
-          "epochsSinceSubmit": 2,
-          "epochsUntilRevoke": 15,
+          "qualifiedSince": "2026-06-22T23:47:18.864Z",
+          "lastSubmittedEpoch": 457,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
           "revokeAfterEpochs": 17
         },
         "logoHash": "146a39f1ae592ceb66ec064ed6fe5bb8b9f159399c24461c13f5b0993064de14",
@@ -10841,10 +10841,10 @@
           "singleEntity": null
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:20.175Z",
-          "lastSubmittedEpoch": 455,
-          "epochsSinceSubmit": 2,
-          "epochsUntilRevoke": 15,
+          "qualifiedSince": "2026-06-22T23:47:18.864Z",
+          "lastSubmittedEpoch": 457,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
           "revokeAfterEpochs": 17
         },
         "logoHash": "146a39f1ae592ceb66ec064ed6fe5bb8b9f159399c24461c13f5b0993064de14",
