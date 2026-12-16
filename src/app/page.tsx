@@ -1,6 +1,7 @@
 import type { ConductDirectoryView } from "@/lib/governance";
 import { prisma } from "@/lib/db";
 import { getChain } from "@/lib/chains";
+import { isNewcomerAddress } from "@/lib/newcomer";
 import { metricsForProviders, formatWeiCompact } from "@/lib/metrics";
 import { chainIdentities, collapseChains, getSuccessionLinks } from "@/lib/succession";
 import {
@@ -202,14 +203,25 @@ export default async function Home({
   // check by definition, so it needs naming here for the same reason departed does. Same rule as the
   // feed: the flag only counts while no on-chain entity matches the address. Once the provider
   // starts submitting it is an ordinary entity (HUMAN_589 kept showing "Dormant" while submitting).
+  // A newcomer (registered for an epoch not yet ingested) is the same case with a first epoch still
+  // running, so it is named as that and never as dormant (lib/newcomer.ts).
+  const addrNewcomer = (a: (typeof all)[number]["addresses"][number]) =>
+    isNewcomerAddress({
+      entityRegistered: a.entityRegistered,
+      entityRegisteredEpoch: a.entityRegisteredEpoch,
+      matched: entityByAddr.has(a.address.toLowerCase()),
+      latestIngestedEpoch: latestEpochByNetwork.get(getChain(a.chainId)?.key ?? ""),
+    });
+  const isNewcomer = (p: (typeof all)[number]) => p.addresses.some(addrNewcomer);
   const isDormant = (p: (typeof all)[number]) =>
+    !isNewcomer(p) &&
     p.addresses.some((a) => a.entityRegistered && !entityByAddr.has(a.address.toLowerCase()));
 
   // Hide a row only when there is nothing we can say about it: no qualification check passes AND
   // we cannot call it departed or dormant either. A departed provider used to be hidden here too,
   // by a filter written when it was also archived out of the feed, which meant the directory kept
   // a provider invisible for the states we can describe most precisely.
-  const listable = all.filter((p) => hasAnyPass(p.id) || isDeparted(p) || isDormant(p));
+  const listable = all.filter((p) => hasAnyPass(p.id) || isDeparted(p) || isDormant(p) || isNewcomer(p));
   // An "onchain" provider was seeded from the chain because it is registered and submitting, but
   // nothing publishes a name, a site or a logo for it and nobody has claimed it. It is held out of
   // the default view for that reason and not because of anything about its performance: it may well
@@ -324,6 +336,7 @@ export default async function Home({
       onchainOnly: isOnchainOnly(p),
       departed: isDeparted(p),
       dormant: isDormant(p),
+      newcomer: isNewcomer(p),
       roles: m?.roles ?? [],
       // WHY THERE IS NO FIGURE, when there is none. An empty space meant Songbird, or too little
       // history, or departed, and a reader could not tell which.

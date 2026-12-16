@@ -34,6 +34,8 @@ export interface DetailData {
   departed: boolean;
   /** Holds an on-chain registration that never took part; feed status "dormant". */
   dormant: boolean;
+  /** Registered for the current reward epoch, its first; no figures until it ends. */
+  newcomer: boolean;
   /** The delegation address moved from one identity to another; the two count as one provider. */
   succession: { previousIdentity: string; currentIdentity: string; delegationAddress: string; date: string } | null;
   url: string;
@@ -215,6 +217,9 @@ export interface DetailData {
   addresses: { chainId: number; chain: string; address: string; verified: boolean; testnet: boolean }[];
   // The full registered on-chain entity addresses (all five roles) per matched network.
   entityAddresses: { network: string; roles: { roleKey: string; role: string; address: string }[] }[];
+  // Role addresses read from the chain for a confirmed registration that no reward data carries yet.
+  // DISPLAY ONLY: never used for ownership, claiming or viewer logic, unlike entityAddresses.
+  chainEntityAddresses: { network: string; roles: { roleKey: string; role: string; address: string }[] }[];
   history: {
     epoch: number;
     feeBips: number | null;
@@ -460,6 +465,13 @@ export function ProviderDetailClient({ data: d }: { data: DetailData }) {
               <InfoTip
                 label={t("badge.departed")}
                 tip={t("badge.departedTip")}
+                triggerClassName="rounded-md bg-elev px-2 py-1.5 text-xs text-muted"
+              />
+            )}
+            {d.newcomer && (
+              <InfoTip
+                label={t("badge.newcomer")}
+                tip={t("badge.newcomerTip")}
                 triggerClassName="rounded-md bg-elev px-2 py-1.5 text-xs text-muted"
               />
             )}
@@ -767,7 +779,7 @@ export function ProviderDetailClient({ data: d }: { data: DetailData }) {
                 <span className="text-muted">
                   <span className="font-medium">{c.label}</span>
                   {": "}
-                  {c.detail}
+                  {d.newcomer && c.status === "unknown" ? t("detail.newcomerQual") : c.detail}
                 </span>
               </li>
             ))}
@@ -1695,12 +1707,12 @@ export function ProviderDetailClient({ data: d }: { data: DetailData }) {
       </section>
 
       {/* Full registered on-chain entity addresses (all five roles per network). */}
-      {d.entityAddresses.length > 0 && (
+      {(d.entityAddresses.length > 0 || d.chainEntityAddresses.length > 0) && (
         <section className="mt-8">
           <h2 className="mb-1 text-lg font-semibold">{t("detail.registeredAddresses")}</h2>
           <p className="mb-3 text-xs text-faint">{t("detail.registeredAddressesNote")}</p>
           <div className="space-y-4">
-            {d.entityAddresses.map((e) => (
+            {[...d.entityAddresses, ...d.chainEntityAddresses].map((e) => (
               <div key={e.network} className="surface rounded-xl border">
                 <div className="border-b border-themed px-4 py-2 text-sm font-medium">
                   {e.network}

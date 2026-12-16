@@ -242,6 +242,18 @@ model ProviderAddress {
   entityRegistered Boolean   @default(false)
   entityCheckedAt  DateTime?
 
+  // The five role addresses the chain returned for the registration above (lowercase 0x), kept so
+  // the page can show them before the entity appears in any reward data. Display only: nothing
+  // grants ownership from these. entityRegisteredEpoch is the reward epoch the chain showed the
+  // identity registered for; a provider whose epoch is newer than the newest ingested one is a
+  // newcomer (lib/newcomer.ts). Set by scripts/check-entity-registration.
+  entityIdentity         String?
+  entitySubmit           String?
+  entitySubmitSignatures String?
+  entitySigningPolicy    String?
+  entityDelegation       String?
+  entityRegisteredEpoch  Int?
+
   // The LAST signature from this address, bumped on every authenticated save. What verifiedAt was
   // being asked to be and could not be at the same time.
   //

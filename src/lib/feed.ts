@@ -9,6 +9,7 @@ import { prisma } from "./db";
 import { toChecksum } from "./validation";
 import { isHeldNewProvider, isHeldNewClaim, holdAnchor } from "./governance";
 import { getChain } from "./chains";
+import { isNewcomerAddress } from "./newcomer";
 
 const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL ?? "http://localhost:3000";
 
@@ -393,9 +394,19 @@ export async function buildProviderList(): Promise<ProviderList> {
     // chain-seeded row than "nobody named it", and both outrank the bare "unqualified".
     const status: FeedProviderExtras["status"] = gov?.suspended
       ? "suspended"
-      : // Before "departed": an entity that never took part has not left, it never arrived.
-        !entity && a.entityRegistered
-        ? "dormant"
+      : // A newcomer (first reward epoch still running) is registered and taking part, so it is not
+        // dormant. It is not listed either: "unqualified" is the honest existing value.
+        !entity &&
+          isNewcomerAddress({
+            entityRegistered: a.entityRegistered,
+            entityRegisteredEpoch: a.entityRegisteredEpoch,
+            matched: false,
+            latestIngestedEpoch: entryNetwork ? latestEpochByNetwork.get(entryNetwork) : undefined,
+          })
+        ? "unqualified"
+        : // Before "departed": an entity that never took part has not left, it never arrived.
+          !entity && a.entityRegistered
+          ? "dormant"
         : departed
           ? "departed"
           : a.provider.source === "onchain"

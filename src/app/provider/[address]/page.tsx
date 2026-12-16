@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { LiveConductView, SubjectCase } from "@/lib/governance";
 import { prisma } from "@/lib/db";
 import { getChain } from "@/lib/chains";
+import { isNewcomerAddress } from "@/lib/newcomer";
 import { metricsForProvider, formatWeiCompact, listingAddressesForSigner } from "@/lib/metrics";
 import {
   qualifyProviders,
@@ -160,6 +161,41 @@ export default async function ProviderDetail({
       { roleKey: "delegation", role: "Delegation", address: e.delegationAddress },
     ].filter((r): r is { roleKey: string; role: string; address: string } => !!r.address),
   }));
+
+  // A listing address no ProviderOnchain entity matches. An address a handover chain leads from to an
+  // entity row counts as matched: see lib/succession.
+  const addrMatched = (a: (typeof p.addresses)[number]) =>
+    entityRoleAddrs.has(a.address.toLowerCase()) ||
+    entities.some((e) => chainIdentities(successionLinks, e.network, [a.address]).includes(e.voter.toLowerCase()));
+  // Same rule as the feed and the directory (lib/newcomer.ts).
+  const newcomer = p.addresses.some((a) =>
+    isNewcomerAddress({
+      entityRegistered: a.entityRegistered,
+      entityRegisteredEpoch: a.entityRegisteredEpoch,
+      matched: addrMatched(a),
+      latestIngestedEpoch: latestEpochByNetwork.get(getChain(a.chainId)?.key ?? ""),
+    }),
+  );
+  // Chain-read role addresses for a network where no entity matched, so a dormant or newcomer listing
+  // still shows its registration. One block per network, never beside a matched entity. Display only.
+  const chainEntityAddresses: typeof entityAddresses = [];
+  for (const a of p.addresses) {
+    const key = getChain(a.chainId)?.key;
+    if (!key || !a.entityRegistered || !a.entityIdentity) continue;
+    if (entities.some((e) => e.network === key)) continue;
+    const label = NETWORK_LABEL[key] ?? key;
+    if (chainEntityAddresses.some((c) => c.network === label)) continue;
+    chainEntityAddresses.push({
+      network: label,
+      roles: [
+        { roleKey: "identity", role: "Identity", address: a.entityIdentity },
+        { roleKey: "submit", role: "Submit", address: a.entitySubmit },
+        { roleKey: "submitSignatures", role: "Submit signatures", address: a.entitySubmitSignatures },
+        { roleKey: "signingPolicy", role: "Signing policy", address: a.entitySigningPolicy },
+        { roleKey: "delegation", role: "Delegation", address: a.entityDelegation },
+      ].filter((r): r is { roleKey: string; role: string; address: string } => !!r.address),
+    });
+  }
 
   // Management Group standing. The group is a single Flare mainnet contract, so only the Flare entity
   // has one; a Songbird-only provider gets no section rather than a misleading "not eligible".
@@ -351,13 +387,8 @@ export default async function ProviderDetail({
     descriptions,
     departed,
     // Same rule as the feed: registered but not yet taking part, so no entity matches the address.
-    dormant: p.addresses.some(
-      (a) =>
-        a.entityRegistered &&
-        !entityRoleAddrs.has(a.address.toLowerCase()) &&
-        // An address a handover chain leads from to an entity row is not dormant: see lib/succession.
-        !entities.some((e) => chainIdentities(successionLinks, e.network, [a.address]).includes(e.voter.toLowerCase())),
-    ),
+    dormant: !newcomer && p.addresses.some((a) => a.entityRegistered && !addrMatched(a)),
+    newcomer,
     succession: (() => {
       for (const e of entities) {
         const v = successionView(successionLinks, e.network, [...lowerAddrs, e.voter]);
@@ -438,6 +469,7 @@ export default async function ProviderDetail({
       testnet: getChain(a.chainId)?.mainnet === false,
     })),
     entityAddresses,
+    chainEntityAddresses,
     mg,
     reputation,
     reputationNetwork,

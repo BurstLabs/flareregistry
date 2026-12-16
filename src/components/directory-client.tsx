@@ -35,6 +35,8 @@ export interface CardProvider {
   departed: boolean;
   /** Holds an on-chain registration that never took part; feed status "dormant". */
   dormant: boolean;
+  /** Registered for the current reward epoch, its first; no figures until it ends. */
+  newcomer: boolean;
   governance: { pending: boolean; underReview: boolean; suspended: boolean; caseId: string | null } | null;
   votePower: string | null;
   reward: string | null;
@@ -479,6 +481,13 @@ export function DirectoryClient({
                         triggerClassName="rounded-md bg-elev px-2 py-1.5 text-xs text-muted"
                       />
                     )}
+                    {p.newcomer && (
+                      <InfoTip
+                        label={t("badge.newcomer")}
+                        tip={t("badge.newcomerTip")}
+                        triggerClassName="rounded-md bg-elev px-2 py-1.5 text-xs text-muted"
+                      />
+                    )}
                     {p.dormant && (
                       <InfoTip
                         label={t("badge.dormant")}
@@ -707,7 +716,7 @@ export function DirectoryClient({
                           <span className="text-muted">
                             <span className="font-medium">{c.label}</span>
                             {": "}
-                            {c.detail}
+                            {p.newcomer && c.status === "unknown" ? t("detail.newcomerQual") : c.detail}
                           </span>
                         </li>
                       ))}

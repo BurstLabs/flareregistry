@@ -34,6 +34,9 @@ const emAbi = parseAbi([
   "function getVoterAddresses(address) view returns ((address submitAddress,address submitSignaturesAddress,address signingPolicyAddress))",
 ]);
 
+const fsmAbi = parseAbi(["function getCurrentRewardEpochId() view returns (uint24)"]);
+const vrAbi = parseAbi(["function isVoterRegistered(address,uint256) view returns (bool)"]);
+
 /** Candidate identities per address, from the explorer. Discovery only; the chain decides. */
 async function candidates(chainId) {
   const out = new Map();
@@ -118,6 +121,19 @@ async function main() {
       functionName: "getContractAddressByName", args: ["EntityManager"],
     });
     const cand = await candidates(chainId);
+    // Current reward epoch and the contract that says whether an identity is registered for it.
+    // A failure here is logged and skipped: the addresses still save, the stored epoch stays.
+    let voterRegistry = null, currentEpoch = null;
+    try {
+      const byName = (name) =>
+        client.readContract({ address: CONTRACT_REGISTRY, abi: registryAbi, functionName: "getContractAddressByName", args: [name] });
+      const fsm = await byName("FlareSystemsManager");
+      voterRegistry = await byName("VoterRegistry");
+      currentEpoch = Number(await client.readContract({ address: fsm, abi: fsmAbi, functionName: "getCurrentRewardEpochId" }));
+    } catch (e) {
+      voterRegistry = null; currentEpoch = null;
+      console.log(`  chain ${chainId}: current epoch read failed, epoch not updated (${e.shortMessage ?? e.message})`);
+    }
     for (const { p, a } of mine) {
       const identity = cand.get(a.address.toLowerCase());
       if (!identity) continue;
@@ -145,7 +161,26 @@ async function main() {
       const isSelf = identity.toLowerCase() === self;
       const owns = isSelf ? roles.some((x) => x !== self) : roles.includes(self);
       if (!owns) continue;
-      found.push({ p, a, identity, delegation });
+      let regEpoch = null;
+      if (voterRegistry && currentEpoch != null) {
+        try {
+          const reg = await client.readContract({
+            address: voterRegistry, abi: vrAbi, functionName: "isVoterRegistered", args: [getAddress(identity), BigInt(currentEpoch)],
+          });
+          if (reg) regEpoch = currentEpoch;
+        } catch (e) {
+          console.log(`  ${p.name}: registered-epoch read failed, skipped (${e.shortMessage ?? e.message})`);
+        }
+      }
+      const lc = (x) => (x ? x.toLowerCase() : null);
+      const entityAddrs = {
+        entityIdentity: lc(identity),
+        entitySubmit: lc(voter.submitAddress),
+        entitySubmitSignatures: lc(voter.submitSignaturesAddress),
+        entitySigningPolicy: lc(voter.signingPolicyAddress),
+        entityDelegation: lc(delegation),
+      };
+      found.push({ p, a, identity, delegation, entityAddrs, regEpoch });
       console.log(
         `  chain ${a.chainId}  ${p.name.padEnd(18)} ${isSelf ? `identity ${self} has roles ${roles.filter((x) => x !== self).join(",")}` : `identity ${identity} -> ${self}`}  CONFIRMED on-chain`
       );
@@ -157,7 +192,13 @@ async function main() {
     for (const f of found) {
       await prisma.providerAddress.update({
         where: { id: f.a.id },
-        data: { entityRegistered: true, entityCheckedAt: new Date() },
+        // entityRegisteredEpoch is written only when the chain said registered; otherwise untouched.
+        data: {
+          entityRegistered: true,
+          entityCheckedAt: new Date(),
+          ...f.entityAddrs,
+          ...(f.regEpoch != null ? { entityRegisteredEpoch: f.regEpoch } : {}),
+        },
       });
     }
     console.log(`marked ${found.length}`);
