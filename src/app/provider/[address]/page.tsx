@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { LiveConductView, SubjectCase } from "@/lib/governance";
 import { prisma } from "@/lib/db";
 import { getChain } from "@/lib/chains";
+import { toChecksum } from "@/lib/validation";
 import { isNewcomerAddress } from "@/lib/newcomer";
 import { metricsForProvider, formatWeiCompact, listingAddressesForSigner } from "@/lib/metrics";
 import {
@@ -193,7 +194,8 @@ export default async function ProviderDetail({
         { roleKey: "submitSignatures", role: "Submit signatures", address: a.entitySubmitSignatures },
         { roleKey: "signingPolicy", role: "Signing policy", address: a.entitySigningPolicy },
         { roleKey: "delegation", role: "Delegation", address: a.entityDelegation },
-      ].filter((r): r is { roleKey: string; role: string; address: string } => !!r.address),
+      ].filter((r): r is { roleKey: string; role: string; address: string } => !!r.address)
+        .map((r) => ({ ...r, address: toChecksum(r.address) })),
     });
   }
 
