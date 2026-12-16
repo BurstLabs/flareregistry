@@ -104,6 +104,34 @@ export function chainOf(links: SuccessionLink[], network: string, identity: stri
   return rest.length ? [...new Set([id, ...rest])] : [id];
 }
 
+interface EntityRoles {
+  network: string;
+  voter: string;
+  delegationAddress: string | null;
+  submitAddress: string | null;
+  submitSignaturesAddress: string | null;
+  signingPolicyAddress: string | null;
+}
+
+/**
+ * Every address of the provider behind `entity`: its own five role addresses plus, when a handover
+ * links it to other identities, theirs too. This is the set to ask "do we already list this provider".
+ * The retired half of a handover keeps a registration of its own with a NEW delegation address, so its
+ * own roles alone look like a provider we have never seen. That is how Luganodes was listed a second
+ * time on 16 December 2026, under an address whose delegators earn nothing.
+ */
+export function providerRoles<T extends EntityRoles>(links: SuccessionLink[], entities: T[], entity: T): string[] {
+  const chain = new Set(chainOf(links, entity.network, entity.voter));
+  const out = new Set<string>(chain);
+  for (const e of entities) {
+    if (e.network !== entity.network || !chain.has(e.voter.toLowerCase())) continue;
+    for (const a of [e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress]) {
+      if (a) out.add(a.toLowerCase());
+    }
+  }
+  return [...out];
+}
+
 /**
  * Of the matched entity rows, drop any whose identity is in the same chain as a newer matched one, so
  * a listing resolves to the newest identity that has a row. Rows outside any chain pass through, and

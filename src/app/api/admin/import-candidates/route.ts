@@ -6,6 +6,7 @@ import { scanImports } from "@/lib/import-scan";
 import { getAdminAddress } from "@/lib/admin";
 import { normalizeName } from "@/lib/validation";
 import { mirrorLogo } from "@/lib/mirror-logo";
+import { getSuccessionLinks, providerRoles } from "@/lib/succession";
 
 export const dynamic = "force-dynamic";
 
@@ -66,37 +67,18 @@ export async function POST(req: NextRequest) {
     });
     let entityAlreadyOurs = false;
     if (!clash) {
-      const entity = await prisma.providerOnchain.findFirst({
-        where: {
-          OR: [
-            { voter: addr },
-            { delegationAddress: addr },
-            { submitAddress: addr },
-            { submitSignaturesAddress: addr },
-            { signingPolicyAddress: addr },
-          ],
-        },
-        select: {
-          voter: true,
-          delegationAddress: true,
-          submitAddress: true,
-          submitSignaturesAddress: true,
-          signingPolicyAddress: true,
-        },
-      });
-      if (entity) {
-        const roles = [
-          entity.voter,
-          entity.delegationAddress,
-          entity.submitAddress,
-          entity.submitSignaturesAddress,
-          entity.signingPolicyAddress,
-        ].filter((r): r is string => !!r);
-        entityAlreadyOurs =
-          (await prisma.providerAddress.count({
-            where: { address: { in: roles.map((r) => r.toLowerCase()) } },
-          })) > 0;
-      }
+      // Through handovers too: the retired identity of a provider we list is still that provider.
+      const entities = await prisma.providerOnchain.findMany();
+      const links = await getSuccessionLinks();
+      const roles = entities
+        .filter((e) =>
+          [e.voter, e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress].some(
+            (r) => r?.toLowerCase() === addr,
+          ),
+        )
+        .flatMap((e) => providerRoles(links, entities, e));
+      entityAlreadyOurs =
+        roles.length > 0 && (await prisma.providerAddress.count({ where: { address: { in: roles } } })) > 0;
     }
     if (clash || entityAlreadyOurs) {
       await prisma.importCandidate.update({

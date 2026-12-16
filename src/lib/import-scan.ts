@@ -11,6 +11,7 @@
 import { prisma } from "./db";
 import { CHAINS, isSupportedChain, getChainByKey } from "./chains";
 import { isClean } from "./content-filter";
+import { getSuccessionLinks, providerRoles } from "./succession";
 
 // Bifrost Wallet's catalog, one aggregate per network (there is no global all.json).
 //
@@ -75,9 +76,11 @@ async function coverageIndex() {
       .filter((r): r is string => !!r)
       .map((r) => r.toLowerCase());
 
-  // If we list an entity by ANY of its role addresses, every role address counts as ours.
+  // If we list an entity by ANY of its role addresses, every role address counts as ours, and so do
+  // those of every identity a delegation-address handover links to it.
+  const links = await getSuccessionLinks();
   for (const e of entities) {
-    const roles = rolesOf(e);
+    const roles = providerRoles(links, entities, e);
     if (roles.some((r) => ourAddrs.has(r))) for (const r of roles) ourAddrs.add(r);
   }
   return { ourAddrs, entities, rolesOf };

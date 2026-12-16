@@ -39,7 +39,14 @@ async function candidates(chainId) {
   const out = new Map();
   let url = `${NETWORKS[chainId].explorer}/backend-url/api/v0/entity?limit=200`;
   for (let page = 0; url && page < 20; page++) {
-    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    // The explorer answers an occasional 504. One of those used to end the whole run, so a provider
+    // imported since the last run stayed without a page for another six hours.
+    let res;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (res.status < 500) break;
+      if (attempt < 4) await new Promise((r) => setTimeout(r, attempt * 10_000));
+    }
     if (!res.ok) throw new Error(`explorer ${chainId}: HTTP ${res.status}`);
     const body = await res.json();
     for (const row of body.results ?? []) {
