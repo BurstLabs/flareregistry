@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-21T06:47:02.521Z",
+  "timestamp": "2026-12-21T07:17:22.170Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -309,65 +309,6 @@
         "status": "unnamed",
         "updatedAt": null,
         "attestedAt": null
-      }
-    },
-    {
-      "chainId": 14,
-      "name": "0xc4019e18d89d94bcaaca46b601793316876d84c1",
-      "description": "GBX Crypto Bank operates a comprehensive Flare Full Entity Node, combining blockchain validation, decentralized oracle services, cross-chain data verification, and high-speed network intelligence. Our infrastructure supports the Flare ecosystem by helping secure its blockchain, delivering decentralized price information, and enabling smart contracts to interact with verified external data.",
-      "url": "HTTPS://www.gbxcrypto.com",
-      "address": "0x3aA0Fa77F07398ADe354eDC1df00fb4a6469A081",
-      "logoURI": "https://raw.githubusercontent.com/BurstLabs/flareregistry/main/assets/0xC4019E18D89D94bcAaCa46B601793316876D84c1.png",
-      "listed": true,
-      "flareregistry": {
-        "verified": true,
-        "registered": true,
-        "managementGroup": true,
-        "qualified": true,
-        "network": "flare",
-        "feePercent": 20,
-        "votePower": "17471017244892456981855599",
-        "votePowerCapped": "17485454368730330486013952",
-        "feedCount": 62,
-        "activeSince": "2026-01",
-        "lastEpoch": 459,
-        "delegatorRewardLastEpoch": "2938328469841938871988",
-        "feeRewardLastEpoch": "7540571975707773528851",
-        "entity": {
-          "identity": "0xC4019E18D89D94bcAaCa46B601793316876D84c1",
-          "submit": "0xf92D7307e69e02AC8db5c5D395C440C547bbD4fa",
-          "submitSignatures": "0x18695Cf8D176F14aabEaA32B7f756cf3e0787EBf",
-          "signingPolicy": "0x83C44ff68b821aEaA3Bd2CBD1Ac6a203D55A27b3",
-          "delegation": "0x3aA0Fa77F07398ADe354eDC1df00fb4a6469A081"
-        },
-        "validators": [
-          {
-            "nodeId": "NodeID-9Np7kEQYzPmuUSbfhDk3P56WSmWXBfGRX",
-            "feePercent": 20,
-            "uptimePercent": 99.7723,
-            "connected": true,
-            "weight": "5277635527156740",
-            "selfBond": "3002000000000000",
-            "delegatedWeight": "2275635527156740",
-            "delegatorCount": 6
-          }
-        ],
-        "selfDeclared": {
-          "privateNode": true,
-          "algorithm": null,
-          "singleEntity": true
-        },
-        "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:18.575Z",
-          "lastSubmittedEpoch": 459,
-          "epochsSinceSubmit": 0,
-          "epochsUntilRevoke": 17,
-          "revokeAfterEpochs": 17
-        },
-        "logoHash": "343e140b925928c610b2252558fa0fc1de9b6a5f61e59df8b07ba4c6ac081d74",
-        "status": "listed",
-        "updatedAt": "2026-12-21T05:39:51.487Z",
-        "attestedAt": "2026-12-20T05:48:04.548Z"
       }
     },
     {
@@ -4328,6 +4269,65 @@
     },
     {
       "chainId": 14,
+      "name": "GBX Crypto",
+      "description": "GBX Crypto operates a comprehensive Flare Full Entity Node, combining blockchain validation, decentralized oracle services, cross-chain data verification, and high-speed network intelligence. Our infrastructure supports the Flare ecosystem by helping secure its blockchain, delivering decentralized price information, and enabling smart contracts to interact with verified external data.",
+      "url": "HTTPS://www.gbxcrypto.com",
+      "address": "0x3aA0Fa77F07398ADe354eDC1df00fb4a6469A081",
+      "logoURI": "https://raw.githubusercontent.com/BurstLabs/flareregistry/main/assets/0xC4019E18D89D94bcAaCa46B601793316876D84c1.png",
+      "listed": true,
+      "flareregistry": {
+        "verified": true,
+        "registered": true,
+        "managementGroup": true,
+        "qualified": true,
+        "network": "flare",
+        "feePercent": 20,
+        "votePower": "17471017244892456981855599",
+        "votePowerCapped": "17485454368730330486013952",
+        "feedCount": 62,
+        "activeSince": "2026-01",
+        "lastEpoch": 459,
+        "delegatorRewardLastEpoch": "2938328469841938871988",
+        "feeRewardLastEpoch": "7540571975707773528851",
+        "entity": {
+          "identity": "0xC4019E18D89D94bcAaCa46B601793316876D84c1",
+          "submit": "0xf92D7307e69e02AC8db5c5D395C440C547bbD4fa",
+          "submitSignatures": "0x18695Cf8D176F14aabEaA32B7f756cf3e0787EBf",
+          "signingPolicy": "0x83C44ff68b821aEaA3Bd2CBD1Ac6a203D55A27b3",
+          "delegation": "0x3aA0Fa77F07398ADe354eDC1df00fb4a6469A081"
+        },
+        "validators": [
+          {
+            "nodeId": "NodeID-9Np7kEQYzPmuUSbfhDk3P56WSmWXBfGRX",
+            "feePercent": 20,
+            "uptimePercent": 99.7723,
+            "connected": true,
+            "weight": "5277635527156740",
+            "selfBond": "3002000000000000",
+            "delegatedWeight": "2275635527156740",
+            "delegatorCount": 6
+          }
+        ],
+        "selfDeclared": {
+          "privateNode": true,
+          "algorithm": null,
+          "singleEntity": true
+        },
+        "qualification": {
+          "qualifiedSince": "2026-06-22T23:47:18.575Z",
+          "lastSubmittedEpoch": 459,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
+          "revokeAfterEpochs": 17
+        },
+        "logoHash": "343e140b925928c610b2252558fa0fc1de9b6a5f61e59df8b07ba4c6ac081d74",
+        "status": "listed",
+        "updatedAt": "2026-12-21T07:17:21.066Z",
+        "attestedAt": "2026-12-21T07:17:21.055Z"
+      }
+    },
+    {
+      "chainId": 14,
       "name": "Google Cloud",
       "description": "Google Cloud's data provider for Flare Network",
       "url": "https://cloud.google.com",
@@ -5415,10 +5415,10 @@
           "singleEntity": null
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:20.175Z",
-          "lastSubmittedEpoch": 455,
-          "epochsSinceSubmit": 4,
-          "epochsUntilRevoke": 13,
+          "qualifiedSince": "2026-06-22T23:47:18.864Z",
+          "lastSubmittedEpoch": 459,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
           "revokeAfterEpochs": 17
         },
         "logoHash": "146a39f1ae592ceb66ec064ed6fe5bb8b9f159399c24461c13f5b0993064de14",
@@ -10900,10 +10900,10 @@
           "singleEntity": null
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:20.175Z",
-          "lastSubmittedEpoch": 455,
-          "epochsSinceSubmit": 4,
-          "epochsUntilRevoke": 13,
+          "qualifiedSince": "2026-06-22T23:47:18.864Z",
+          "lastSubmittedEpoch": 459,
+          "epochsSinceSubmit": 0,
+          "epochsUntilRevoke": 17,
           "revokeAfterEpochs": 17
         },
         "logoHash": "146a39f1ae592ceb66ec064ed6fe5bb8b9f159399c24461c13f5b0993064de14",
