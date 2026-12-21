@@ -1,7 +1,7 @@
 {
   "$schema": "https://flareregistry.com/providerlist.schema.json",
   "name": "Flare Registry FTSO Signal Providers",
-  "timestamp": "2026-12-21T13:47:03.058Z",
+  "timestamp": "2026-12-21T14:04:51.228Z",
   "version": {
     "major": 1,
     "minor": 4,
@@ -3232,7 +3232,7 @@
       "logoURI": "https://raw.githubusercontent.com/BurstLabs/flareregistry/main/assets/0x111246F191a2A20012723369d3CEc77777E774E9.png",
       "listed": true,
       "flareregistry": {
-        "verified": false,
+        "verified": true,
         "registered": true,
         "managementGroup": true,
         "qualified": true,
@@ -3295,12 +3295,12 @@
           }
         ],
         "selfDeclared": {
-          "privateNode": null,
-          "algorithm": null,
-          "singleEntity": null
+          "privateNode": true,
+          "algorithm": "in-house",
+          "singleEntity": true
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:18.764Z",
+          "qualifiedSince": "2026-06-22T23:47:19.997Z",
           "lastSubmittedEpoch": 460,
           "epochsSinceSubmit": 0,
           "epochsUntilRevoke": 17,
@@ -3308,8 +3308,8 @@
         },
         "logoHash": "70d1fc7ba961f83c8bff793b36a387dd0eba1c929eb928a0230361c51fa0614b",
         "status": "listed",
-        "updatedAt": null,
-        "attestedAt": null
+        "updatedAt": "2026-06-22T18:11:39.831Z",
+        "attestedAt": "2026-12-21T14:04:50.210Z"
       }
     },
     {
@@ -9893,12 +9893,12 @@
         },
         "validators": [],
         "selfDeclared": {
-          "privateNode": null,
-          "algorithm": null,
-          "singleEntity": null
+          "privateNode": true,
+          "algorithm": "in-house",
+          "singleEntity": true
         },
         "qualification": {
-          "qualifiedSince": "2026-06-22T23:47:18.764Z",
+          "qualifiedSince": "2026-06-22T23:47:19.997Z",
           "lastSubmittedEpoch": 460,
           "epochsSinceSubmit": 0,
           "epochsUntilRevoke": 17,
@@ -9906,7 +9906,7 @@
         },
         "logoHash": "70d1fc7ba961f83c8bff793b36a387dd0eba1c929eb928a0230361c51fa0614b",
         "status": "listed",
-        "updatedAt": null,
+        "updatedAt": "2026-11-03T17:58:56.000Z",
         "attestedAt": null
       }
     },
