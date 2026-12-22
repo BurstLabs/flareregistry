@@ -23,24 +23,46 @@
 
 .light {
   color-scheme: light;
-  /* #1: page sits on a clearly-grey layer (zinc-100) so pure-white cards read as elevated. The old
-     neutral-50 page (250) vs white card (255) was only 5 values apart and looked like one flat wash. */
-  --bg: 244 244 245; /* zinc-100 */
-  --bg-elev: 255 255 255; /* white */
+  /* #1: soft greys, no pure white: the page is a clear mid-light grey and cards sit one step lighter.
+     White cards on zinc-100 glared. */
+  --bg: 222 224 228; /* #dee0e4 */
+  --bg-elev: 236 238 241; /* #eceef1 */
   /* #2: darker border so card edges, inputs and table dividers are actually visible on the grey page. */
-  --border: 212 212 216; /* zinc-300 */
+  --border: 190 193 200; /* #bec1c8 */
   --text: 24 24 27; /* zinc-900 */
   --text-muted: 82 82 91; /* zinc-600 */
-  --text-faint: 113 113 122; /* zinc-500 */
-  /* #3: the brand amber only hits ~2:1 on white (fails WCAG for text), so light-mode amber TEXT uses
-     a deeper amber-700 (~4.7:1) while fills/borders/logo keep the bright brand hue. */
-  --beacon-text: 180 83 9; /* amber-700 #b45309 */
-  /* #3: a real, soft shadow so white cards lift off the grey page in light mode. */
+  --text-faint: 95 95 103; /* #5f5f67, 4.7:1 on --bg */
+  /* #3: the brand amber only hits ~2:1 on a light page (fails WCAG for text), so light-mode amber TEXT uses
+     a deeper amber (~4.8:1 on --bg) while fills/borders/logo keep the bright brand hue. */
+  --beacon-text: 155 71 8; /* #9b4708 */
+  /* #3: a real, soft shadow so cards lift off the grey page in light mode. */
   --card-shadow:
     0 1px 2px 0 rgb(24 24 27 / 0.06),
     0 2px 8px -2px rgb(24 24 27 / 0.08);
   /* #4: faint warm tint to anchor the hero/header region against the flat page. */
   --hero-accent: 245 166 35 / 0.06;
+}
+
+
+/* Status text on the softer light theme: the Tailwind steps used across the pages were picked for
+   dark or for white cards and drop under 4.5:1 here, so light mode takes a deeper step of each hue. */
+.light :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600) {
+  color: #065f46;
+}
+.light :is(.text-amber-300, .text-amber-400, .text-amber-500, .text-amber-600, .text-amber-700) {
+  color: #8a3c0c;
+}
+.light :is(.text-rose-600, .text-rose-500) {
+  color: #a50f35;
+}
+.light :is(.text-red-400, .text-red-500) {
+  color: #a81a1a;
+}
+.light .text-sky-400 {
+  color: #075985;
+}
+.light :is(.text-flare, .text-flare\/70, .hover\:text-flare:hover) {
+  color: #a81a1a;
 }
 
 @layer base {

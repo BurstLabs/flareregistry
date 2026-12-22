@@ -46,10 +46,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // Split by scheme: a single value matched neither theme (dark bg is rgb(10,10,10), light is
-  // rgb(244,244,245)), so the browser chrome band was visibly off on both.
+  // rgb(222,224,228)), so the browser chrome band was visibly off on both.
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f5" },
+    { media: "(prefers-color-scheme: light)", color: "#dee0e4" },
   ],
 };
 
