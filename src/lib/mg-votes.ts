@@ -537,6 +537,8 @@ export interface RemovableMemberView extends RemovableMember {
   name: string | null;
   logoURI: string | null;
   href: string | null;
+  /** Their record over every proposal they could have voted in, or null when it cannot be read. */
+  record: VotingRecord | null;
 }
 
 /**
@@ -546,11 +548,37 @@ export interface RemovableMemberView extends RemovableMember {
 export async function fetchRemovableMemberViews(): Promise<RemovableMemberView[]> {
   const removable = await fetchRemovableMembers();
   if (!removable.length) return [];
-  const refs = await resolveMembers(removable.map((m) => m.addr));
+  const addrs = removable.map((m) => m.addr);
+  const [refs, entities] = await Promise.all([
+    resolveMembers(addrs),
+    prisma.providerOnchain.findMany({
+      where: { network: "flare", voter: { in: addrs, mode: "insensitive" } },
+      select: {
+        voter: true, delegationAddress: true, submitAddress: true,
+        submitSignaturesAddress: true, signingPolicyAddress: true,
+      },
+    }),
+  ]);
+  // Every role address the member holds, for the reason given at fetchVotingRecord. One failed read
+  // costs that member their strip and nothing else.
+  const records = new Map(
+    await Promise.all(
+      addrs.map(async (addr) => {
+        const roles = entities
+          .filter((e) => e.voter.toLowerCase() === addr)
+          .flatMap((e) => [
+            e.delegationAddress, e.submitAddress, e.submitSignaturesAddress, e.signingPolicyAddress,
+          ])
+          .filter((a): a is string => !!a);
+        const record = await fetchVotingRecord([addr, ...roles]).catch(() => null);
+        return [addr, record] as const;
+      })
+    )
+  );
   return removable
     .map((m) => {
       const ref = refs.get(m.addr);
-      return { ...m, name: ref?.name ?? null, logoURI: ref?.logoURI ?? null, href: ref?.href ?? null };
+      return { ...m, name: ref?.name ?? null, logoURI: ref?.logoURI ?? null, href: ref?.href ?? null, record: records.get(m.addr) ?? null };
     })
     // Named first and alphabetical, so the list reads as businesses rather than as a hex dump.
     .sort((a, b) => (a.name ?? "￿").localeCompare(b.name ?? "￿"));

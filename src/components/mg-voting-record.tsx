@@ -42,23 +42,24 @@ function anchorFor(r: VotingRecordRow): string {
   return `p-${r.contract.slice(0, 10)}-${r.id}`;
 }
 
-export function MgVotingRecord({ record }: { record: VotingRecordView }) {
+const isDecided = (r: VotingRecordRow) => r.outcome !== "open" && r.outcome !== "pending";
+
+/** True when the strip draws a faded bar, so the caller knows to explain it. */
+export const hasFadedBars = (record: VotingRecordView) =>
+  record.rows.some((r) => isDecided(r) && !r.countsForRemoval);
+
+/** The sentence and the strip, shared by the provider's own record and the removable panel. */
+export function MgRecordStrip({ record, compact }: { record: VotingRecordView; compact?: boolean }) {
   const { t } = useApp();
-  const [shown, setShown] = useState(false);
-  if (!record.eligible) return null;
-
-  // Oldest first for the strip; the rows below stay newest first.
+  // Oldest first for the strip; the rows are newest first.
   const chrono = [...record.rows].reverse();
-  const isDecided = (r: VotingRecordRow) => r.outcome !== "open" && r.outcome !== "pending";
-  const anyFaded = record.rows.some((r) => isDecided(r) && !r.countsForRemoval);
-
   return (
-    <div className="mt-3 border-t border-themed pt-3">
-      <p className="text-xs text-muted">
+    <>
+      <p className={compact ? "text-[11px] text-muted" : "text-xs text-muted"}>
         {t("mg.record.h", { voted: record.voted, eligible: record.eligible })}
       </p>
 
-      <div className="mt-2 flex flex-wrap gap-[3px]" aria-hidden="true">
+      <div className={`${compact ? "mt-1.5" : "mt-2"} flex flex-wrap gap-[3px]`} aria-hidden="true">
         {chrono.map((r) => (
           <span
             key={r.key}
@@ -77,8 +78,20 @@ export function MgVotingRecord({ record }: { record: VotingRecordView }) {
           />
         ))}
       </div>
+    </>
+  );
+}
 
-      {anyFaded && <p className="mt-1.5 text-[11px] text-faint">{t("mg.record.fadedNote")}</p>}
+export function MgVotingRecord({ record }: { record: VotingRecordView }) {
+  const { t } = useApp();
+  const [shown, setShown] = useState(false);
+  if (!record.eligible) return null;
+
+  return (
+    <div className="mt-3 border-t border-themed pt-3">
+      <MgRecordStrip record={record} />
+
+      {hasFadedBars(record) && <p className="mt-1.5 text-[11px] text-faint">{t("mg.record.fadedNote")}</p>}
 
       <button
         type="button"

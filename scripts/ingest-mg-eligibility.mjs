@@ -44,6 +44,23 @@ export function removalFields(prev, isMember, removedAtTs) {
   return { mgRemovedAt: at, mgRemovedReason: same ? prev.mgRemovedReason ?? null : prev.mgRemoveReason ?? null };
 }
 
+/**
+ * Saves a whole pass in one transaction, so readers see the old list or the new one and never a mix.
+ * A row that /api/mg/refresh rewrote after this pass checked it is newer than what we hold: it is
+ * left alone, or a member removed mid-pass would come back as removable. Returns the rows written.
+ */
+export async function saveTogether(db, results) {
+  const done = await db.$transaction(
+    results.map(({ id, data }) =>
+      db.providerOnchain.updateMany({
+        where: { id, OR: [{ mgCheckedAt: null }, { mgCheckedAt: { lt: data.mgCheckedAt } }] },
+        data,
+      })
+    )
+  );
+  return done.reduce((n, r) => n + r.count, 0);
+}
+
 const prisma = new PrismaClient();
 
 // Same address on every Flare-family chain, by design.
@@ -316,10 +333,15 @@ function decodeAddressArray(hex) {
 
   let skipped = 0;
 
+  // Held until every provider is checked, then saved together (saveTogether). A pass takes minutes,
+  // and saving row by row showed readers a removable list that was half old and half new.
+  const results = [];
+
   for (const p of providers) {
     const voter = p.voter.toLowerCase();
 
    try {
+    const checkedAt = new Date();
     const isMember = (asNum(await ethCall(pmg, SEL_IS_MEMBER + padAddr(voter), null, "isMember")) ?? 0) !== 0;
     const chilledUntil = asNum(await ethCall(vr, SEL_CHILLED_UNTIL + padBytes20(voter), null, "chilledUntil")) ?? 0;
     const removedAtTs = asNum(await ethCall(pmg, SEL_MEMBER_REMOVED_AT + padAddr(voter), null, "memberRemovedAtTs")) ?? 0;
@@ -457,8 +479,8 @@ function decodeAddressArray(hex) {
     if (contractEligible) eligible++;
     if (removable) removableNow++;
 
-    await prisma.providerOnchain.update({
-      where: { id: p.id },
+    results.push({
+      id: p.id,
       data: {
         // NULL for a sitting member, not false. The simulation does return a revert for them
         // ("already a member"), but storing that as mgEligible=false reads as "was assessed and did
@@ -497,10 +519,9 @@ function decodeAddressArray(hex) {
         mgMissedVotesLimit: isMember ? removeNonParticipating : null,
         mgEpochsSinceReward: epochsSinceReward,
         mgCheckedEpoch: currentEpoch,
-        mgCheckedAt: new Date(),
+        mgCheckedAt: checkedAt,
       },
     });
-    written++;
    } catch (err) {
     // One provider's bad call must not cost the other 106 their refresh. Leave that row's previous
     // values in place (they carry mgCheckedEpoch, so staleness is visible) and carry on.
@@ -508,6 +529,8 @@ function decodeAddressArray(hex) {
     console.log(`  SKIPPED ${voter}: ${err.message ?? err}`);
    }
   }
+
+  written = await saveTogether(prisma, results);
 
   console.log(
     `written ${written} | skipped ${skipped} | members ${providers.filter((p) => p.managementGroup).length} | ` +

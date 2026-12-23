@@ -23,6 +23,7 @@ import { useApp } from "./providers";
 import { useMgRemovals } from "@/lib/mg-removed";
 import { MgRemoveButton } from "./mg-remove-button";
 import { MgRemoveAllButton } from "./mg-remove-all-button";
+import { MgRecordStrip, hasFadedBars, type VotingRecordView } from "./mg-voting-record";
 
 export interface RemovableMemberView {
   addr: string;
@@ -34,6 +35,8 @@ export interface RemovableMemberView {
   relevantProposals: number | null;
   missedVotesLimit: number | null;
   epochsSinceReward: number | null;
+  /** Every proposal they could have voted in. Null when the record could not be read. */
+  record: VotingRecordView | null;
 }
 
 function shortAddr(a: string): string {
@@ -181,10 +184,21 @@ export function MgRemovablePanel({
                 </span>
               </span>
               <MgRemoveButton identity={m.addr} variant="compact" />
+              {/* The whole history beside the ground: "missed 2 of 4" reads differently on a member
+                  who voted in everything before that and on one who stopped a year ago. */}
+              {!!m.record?.eligible && (
+                <div className="w-full pl-7">
+                  <MgRecordStrip record={m.record} compact />
+                </div>
+              )}
             </li>
           );
         })}
       </ul>
+      )}
+      {/* Once for the list, not once per member. */}
+      {shown && members.some((m) => m.record && hasFadedBars(m.record)) && (
+        <p className="mt-3 text-[11px] text-faint">{t("mg.record.fadedNote")}</p>
       )}
 
       {/* Only worth offering for more than one. For a single member the button above IS the batch,
