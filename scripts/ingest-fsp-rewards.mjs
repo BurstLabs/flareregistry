@@ -185,7 +185,6 @@ async function persist(parsed) {
       submitAddress: id.submitAddress,
       submitSignaturesAddress: id.submitSignaturesAddress,
       signingPolicyAddress: id.signingPolicyAddress,
-      nodeIds: id.nodeIds,
       feeBips: id.feeBips,
       wNatWeight: id.wNatWeight,
       wNatCappedWeight: id.wNatCappedWeight,
@@ -199,7 +198,9 @@ async function persist(parsed) {
     };
     await prisma.providerOnchain.upsert({
       where: { network_voter: { network, voter: id.voter } },
-      create: { network, voter: id.voter, ...data },
+      // nodeIds on a NEW row only: this file is days behind the contract, which
+      // sync-validator-nodes.mjs reads for every row that exists.
+      create: { network, voter: id.voter, nodeIds: id.nodeIds, ...data },
       update: data,
     });
   }
